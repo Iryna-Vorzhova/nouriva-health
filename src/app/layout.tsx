@@ -9,6 +9,9 @@ const bigShoulders = Big_Shoulders({
   weight: "variable",
   axes: ["opsz"],
   display: "swap",
+  // next/font has no metrics for this font, so we set the fallback by hand.
+  adjustFontFallback: false,
+  fallback: ["Arial Narrow", "sans-serif"],
 });
 
 const inter = Inter({
