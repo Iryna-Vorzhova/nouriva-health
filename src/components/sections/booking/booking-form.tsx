@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { GridRow, HLine, VLine } from "@/components/ui/grid-lines";
 import { Input } from "@/components/ui/input";
+import { submitForm } from "@/lib/forms/client";
+import { bookingSchema, honeypotField, validateForm } from "@/lib/forms/schemas";
 import { routes } from "@/lib/site";
 import { BookingCalendar } from "./booking-calendar";
 import { ChoiceGroup, RadioCard, Textarea } from "./booking-fields";
@@ -18,7 +20,6 @@ import {
   defaultProgram,
   emptyBookingValues,
   isProgramSlug,
-  validateBooking,
   type BookingErrors,
   type BookingField,
   type BookingFormValues,
@@ -40,8 +41,8 @@ export function BookingFormFromQuery({ programs }: Pick<BookingFormProps, "progr
 
 /**
  * Booking form: program, day and hour (left summary | calendar), then contact data and consents.
- * Backend comes in Phase 6. Now the form checks the fields on the client and opens the
- * confirmation page (mock mode).
+ * Checks the fields with `bookingSchema` (the same Zod schema as the server), sends them to
+ * POST /api/booking and opens the confirmation page after a successful response.
  */
 export function BookingForm({ programs, initialProgram = defaultProgram }: BookingFormProps) {
   const router = useRouter();
@@ -52,6 +53,7 @@ export function BookingForm({ programs, initialProgram = defaultProgram }: Booki
   });
   const [errors, setErrors] = useState<BookingErrors>({});
   const [status, setStatus] = useState("");
+  const [statusIsError, setStatusIsError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const fieldId = (field: BookingField) => `booking-${field}`;
@@ -75,36 +77,85 @@ export function BookingForm({ programs, initialProgram = defaultProgram }: Booki
     });
   }
 
-  // TODO (Phase 6): POST /api/booking (Zod validation on the server, booking provider, e-mail).
-  // Then go to the confirmation page only after a successful response.
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (submitting) return;
-    const found = validateBooking(values);
+  /** Shows field errors, announces them and focuses the first one. False if there are none. */
+  function showFieldErrors(form: HTMLFormElement, all: Record<string, string>) {
+    const found: BookingErrors = {};
+    for (const field of bookingFieldOrder) if (all[field]) found[field] = all[field];
     // Without a day there are no hours to choose: show only the day error.
     if (found.date) delete found.time;
     const invalid = bookingFieldOrder.filter((field) => found[field]);
-    setErrors(found);
+    if (invalid.length === 0) return false;
 
-    if (invalid.length > 0) {
-      const count = invalid.length;
-      setStatus(
-        `Nie udało się wysłać formularza: ${count} ${plural(count, "pole wymaga", "pola wymagają", "pól wymaga")} poprawy. ${found[invalid[0]]}`,
-      );
-      focusField(event.currentTarget, invalid[0]);
+    setErrors(found);
+    const count = invalid.length;
+    setStatus(
+      `Nie udało się wysłać formularza: ${count} ${plural(count, "pole wymaga", "pola wymagają", "pól wymaga")} poprawy. ${found[invalid[0]]}`,
+    );
+    setStatusIsError(true);
+    focusField(form, invalid[0]);
+    return true;
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    const form = event.currentTarget;
+
+    const checked = validateForm(bookingSchema, values);
+    if (!checked.success) {
+      showFieldErrors(form, checked.errors);
       return;
     }
 
+    setErrors({});
     setSubmitting(true);
-    setStatus("Rezerwuję termin…");
-    router.push(confirmationHref(values));
+    setStatusIsError(false);
+    setStatus("Wysyłanie…");
+
+    const honeypot = new FormData(form).get(honeypotField);
+    const result = await submitForm("/api/booking", {
+      ...checked.data,
+      [honeypotField]: typeof honeypot === "string" ? honeypot : "",
+    });
+
+    if (result.ok) {
+      // Keep the button disabled until the confirmation page opens.
+      setStatus("Rezerwuję termin…");
+      router.push(confirmationHref(checked.data));
+      return;
+    }
+
+    setSubmitting(false);
+    if (!showFieldErrors(form, result.errors)) {
+      // The form stays filled, so the person can try again.
+      setStatus(result.message);
+      setStatusIsError(true);
+    }
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} aria-labelledby={`${uid}-title`}>
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      aria-labelledby={`${uid}-title`}
+      aria-busy={submitting || undefined}
+    >
       <h2 id={`${uid}-title`} className="sr-only">
         Formularz rezerwacji pierwszej rozmowy
       </h2>
+
+      {/* Anti-spam field: hidden from people and screen readers, bots often fill it. */}
+      <div aria-hidden="true" className="sr-only">
+        <label htmlFor={`${uid}-${honeypotField}`}>Strona www (nie wypełniaj)</label>
+        <input
+          id={`${uid}-${honeypotField}`}
+          name={honeypotField}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
 
       {/* Booking row: summary + program | calendar + hours */}
       <GridRow index={2}>
@@ -263,15 +314,21 @@ export function BookingForm({ programs, initialProgram = defaultProgram }: Booki
             </div>
 
             <div className="flex flex-col items-start gap-s">
-              <Button type="submit" variant="accent" size="lg" disabled={submitting}>
-                Umów konsultację
+              <Button
+                type="submit"
+                variant="accent"
+                size="lg"
+                disabled={submitting}
+                aria-busy={submitting || undefined}
+              >
+                {submitting ? "Wysyłanie…" : "Umów konsultację"}
               </Button>
               <div
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
                 className={
-                  Object.keys(errors).length > 0
+                  statusIsError
                     ? "type-body-s text-text-negative"
                     : "type-body-s text-text-secondary"
                 }

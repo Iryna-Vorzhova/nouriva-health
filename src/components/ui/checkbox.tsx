@@ -62,7 +62,9 @@ export function Checkbox({
               "peer size-[18px] appearance-none rounded-xs border-[1.5px] bg-transparent transition-colors outline-none",
               disabled ? "cursor-not-allowed" : "cursor-pointer",
               error
-                ? "border-border-negative"
+                ? light
+                  ? "border-text-negative-on-dark"
+                  : "border-border-negative"
                 : light
                   ? "border-border-inverse"
                   : "border-border-default",
@@ -84,7 +86,13 @@ export function Checkbox({
         </span>
       </label>
       {error && (
-        <p id={errorId} className="pl-[30px] type-body-s text-text-negative">
+        <p
+          id={errorId}
+          className={cn(
+            "pl-[30px] type-body-s",
+            light ? "text-text-negative-on-dark" : "text-text-negative",
+          )}
+        >
           {error}
         </p>
       )}

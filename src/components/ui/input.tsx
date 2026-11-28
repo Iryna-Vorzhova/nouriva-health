@@ -83,7 +83,13 @@ export function Input({
         />
       </div>
       {error && (
-        <p id={errorId} className="px-xs type-body-s text-text-negative">
+        <p
+          id={errorId}
+          className={cn(
+            "px-xs type-body-s",
+            tone === "light" ? "text-text-negative-on-dark" : "text-text-negative",
+          )}
+        >
           {error}
         </p>
       )}

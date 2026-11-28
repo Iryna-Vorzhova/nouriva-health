@@ -24,6 +24,7 @@
   --color-text-on-accent: #091e14;
   --color-text-disabled: #bbbaba;
   --color-text-negative: #ef4444;
+  --color-text-negative-on-dark: #ffa198; /* errors on dark sections: 6.1:1 on bg-footer */
   --color-text-muted: #69706d; /* Neutral/300: unavailable days, helper icons */
 
   /* Backgrounds */

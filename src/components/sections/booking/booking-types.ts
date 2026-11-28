@@ -1,6 +1,6 @@
 /**
- * Booking form: field definitions, types and simple client checks.
- * Phase 6 reuses this file for the Zod schema and the /api/booking route,
+ * Booking form: field definitions, types and patterns.
+ * `src/lib/forms/schemas.ts` builds the Zod schema (client + /api/booking) from this file,
  * so keep it free of React code.
  */
 
@@ -138,40 +138,11 @@ export const emptyBookingValues: BookingFormValues = {
   consentTerms: false,
 };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const phonePattern = /^\+?[\d\s()-]+$/;
+// Validation rules live in ONE place: `bookingSchema` in `src/lib/forms/schemas.ts`.
+// It builds on these patterns and on the messages in `bookingFields`.
+export const phonePattern = /^\+?[\d\s()-]+$/;
 export const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 export const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
-
-/** Simple client checks. Phase 6 replaces them with the same rules in Zod. */
-export function validateBooking(values: BookingFormValues): BookingErrors {
-  const errors: BookingErrors = {};
-  const f = bookingFields;
-
-  if (!isProgramSlug(values.program)) errors.program = f.program.requiredMessage;
-  if (!isoDatePattern.test(values.date)) errors.date = f.date.requiredMessage;
-  if (!timePattern.test(values.time)) errors.time = f.time.requiredMessage;
-
-  if (!values.name.trim()) errors.name = f.name.requiredMessage;
-
-  const email = values.email.trim();
-  if (!email) errors.email = f.email.requiredMessage;
-  else if (!emailPattern.test(email)) errors.email = f.email.invalidMessage;
-
-  const phone = values.phone.trim();
-  const digits = phone.replace(/\D/g, "");
-  if (!phone) errors.phone = f.phone.requiredMessage;
-  else if (!phonePattern.test(phone) || digits.length < 9 || digits.length > 15)
-    errors.phone = f.phone.invalidMessage;
-
-  if (values.message.length > (f.message.maxLength ?? Infinity))
-    errors.message = f.message.invalidMessage;
-
-  if (!values.consentRodo) errors.consentRodo = f.consentRodo.requiredMessage;
-  if (!values.consentTerms) errors.consentTerms = f.consentTerms.requiredMessage;
-
-  return errors;
-}
 
 /* ---------- Confirmation page query string (mock mode) ---------- */
 
@@ -211,7 +182,8 @@ export function parseConfirmationQuery(
   };
 }
 
-function isValidIsoDate(iso: string) {
+/** True for a real calendar day (not 2026-02-30). */
+export function isValidIsoDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d));
   return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
