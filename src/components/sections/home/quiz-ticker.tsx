@@ -143,8 +143,21 @@ function QuizCta({ className }: { className?: string }) {
   );
 }
 
-/** Home — "Section quiz" (desktop 2652:812, mobile 2659:238). */
-export function HomeQuiz() {
+type HomeQuizProps = {
+  /** Section heading. Home: „Sprawdź, czy to dla ciebie”. */
+  title?: React.ReactNode;
+  /** Text under the heading. */
+  lead?: React.ReactNode;
+};
+
+/**
+ * "Section quiz" with the persona ticker (Home 2652:812, mobile 2659:238).
+ * Subpages reuse it with their own title and lead.
+ */
+export function HomeQuiz({
+  title = "Sprawdź, czy to dla ciebie",
+  lead = "8 pytań · 2 minuty · wynik od razu, bez rejestracji i bez oceniania.",
+}: HomeQuizProps = {}) {
   return (
     <GridSection className="bg-bg-brand">
       <div className="lg:hidden">
@@ -161,10 +174,8 @@ export function HomeQuiz() {
             data-grid-reveal=""
             className="flex flex-col justify-center gap-s px-s py-l lg:gap-l lg:pr-5xl lg:pl-4xl lg:py-[56px]"
           >
-            <h2 className="type-h2 text-text-inverse">Sprawdź, czy to dla ciebie</h2>
-            <p className="type-body-l text-text-inverse">
-              8 pytań · 2 minuty · wynik od razu, bez rejestracji i bez oceniania.
-            </p>
+            <h2 className="type-h2 text-text-inverse">{title}</h2>
+            <p className="type-body-l text-text-inverse">{lead}</p>
             <QuizCta className="hidden lg:flex" />
           </div>
 

@@ -31,7 +31,24 @@ const REVEAL_FROM = 0.85;
  * (scale 0.25 → 1, transform only, no sticky). Without JS and with reduced
  * motion the final state shows at once.
  */
-export function HomeCta() {
+type HomeCtaProps = {
+  /** Heading (Display style). Home: „Gotowa na START?” with START? in lime. */
+  title?: React.ReactNode;
+  /** Line under the heading. */
+  subtitle?: React.ReactNode;
+  /** Classes for the heading. Default keeps the Home heading on one line. */
+  titleClassName?: string;
+};
+
+export function HomeCta({
+  title = (
+    <>
+      Gotowa na <span className="text-text-accent">start?</span>
+    </>
+  ),
+  subtitle = "Do 90 minut · online · bez zobowiązań",
+  titleClassName = "lg:whitespace-nowrap",
+}: HomeCtaProps = {}) {
   const stageRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   // The start state (small star) only applies after hydration.
@@ -66,14 +83,10 @@ export function HomeCta() {
       <GridRow index={2}>
         <div
           data-grid-reveal=""
-          className="flex flex-col items-center gap-2xs px-s pt-l pb-s text-center lg:h-[223px] lg:justify-center lg:gap-xs lg:px-0 lg:pt-2xl lg:pb-l"
+          className="flex flex-col items-center gap-2xs px-s pt-l pb-s text-center lg:min-h-[223px] lg:justify-center lg:gap-xs lg:px-0 lg:pt-2xl lg:pb-l"
         >
-          <h2 className="type-display text-text-inverse lg:whitespace-nowrap">
-            Gotowa na <span className="text-text-accent">start?</span>
-          </h2>
-          <p className="type-body-strong text-text-inverse">
-            Do 90 minut · online · bez zobowiązań
-          </p>
+          <h2 className={`type-display text-text-inverse ${titleClassName}`}>{title}</h2>
+          <p className="type-body-strong text-text-inverse">{subtitle}</p>
         </div>
       </GridRow>
       <HLine index={3} />

@@ -6,7 +6,7 @@ import { contact } from "@/lib/site";
 // Questions and the first answer: copied from Figma.
 // TODO: Figma has text only for the first answer (the other answer layers are empty
 // and hidden). Ask the client for answers 2–6.
-const faq: AccordionItem[] = [
+const homeFaq: AccordionItem[] = [
   {
     question: "Czy mój problem jest wystarczająco poważny, żeby szukać pomocy?",
     answer:
@@ -19,8 +19,26 @@ const faq: AccordionItem[] = [
   { question: "Czym różnisz się od psychologa? Z czym nie pracujesz?", answer: "" },
 ];
 
-/** Home — "Section FAQ" (desktop 2652:778, mobile 2659:64). */
-export function HomeFaq() {
+type HomeFaqProps = {
+  /** Questions and answers. Default: the Home questions. */
+  items?: AccordionItem[];
+  /** Text next to the heading. */
+  lead?: React.ReactNode;
+};
+
+/**
+ * "Section FAQ" (Home 2652:778, mobile 2659:64): heading, mail box and accordion.
+ * Subpages (e.g. /programy) reuse it with their own questions.
+ */
+export function HomeFaq({
+  items = homeFaq,
+  lead = (
+    <>
+      <span className="hidden lg:inline">Najczęstsze pytania przed pierwszą sesją. </span>
+      Jeśli nie znajdziesz tu odpowiedzi — napisz, chętnie pomogę.
+    </>
+  ),
+}: HomeFaqProps = {}) {
   return (
     <GridSection className="bg-bg-accent-subtle">
       <GridRow index={0} className="h-10 lg:h-row" aria-hidden="true" />
@@ -33,10 +51,7 @@ export function HomeFaq() {
           className="flex flex-col gap-s p-s text-text-primary lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-gap-5xl lg:gap-y-l lg:p-3xl"
         >
           <h2 className="type-h2 lg:min-w-[280px] lg:flex-1">O co często pytacie</h2>
-          <p className="type-body lg:w-[420px] lg:type-body-l">
-            <span className="hidden lg:inline">Najczęstsze pytania przed pierwszą sesją. </span>
-            Jeśli nie znajdziesz tu odpowiedzi — napisz, chętnie pomogę.
-          </p>
+          <p className="type-body lg:w-[420px] lg:type-body-l">{lead}</p>
         </div>
       </GridRow>
       <HLine index={2} />
@@ -45,7 +60,7 @@ export function HomeFaq() {
       <GridRow index={2}>
         <div className="flex flex-col lg:grid lg:grid-cols-[354px_auto_1fr]">
           <div data-grid-reveal="" className="p-3xs lg:order-3 lg:p-0">
-            <Accordion items={faq} defaultOpen={0} headingLevel="h3" tone="light" />
+            <Accordion items={items} defaultOpen={0} headingLevel="h3" tone="light" />
           </div>
           <HLine index={3} className="lg:hidden" />
           <VLine index={3} className="hidden lg:order-2 lg:block" />
