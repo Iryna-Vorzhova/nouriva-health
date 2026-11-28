@@ -6,6 +6,7 @@ export const routes = {
   about: "/o-mnie",
   articles: "/artykuly",
   quiz: "/quiz",
+  quizStart: "/quiz/start",
   booking: "/umow-konsultacje",
   bookingConfirmation: "/umow-konsultacje/potwierdzenie",
   quizThanks: "/quiz/dziekujemy",

@@ -48,6 +48,8 @@ type HomeCtaProps = {
   titleClassName?: string;
   /** The quiz text link under the star. Hidden on the 404 page (quiz is right above). */
   showQuizLink?: boolean;
+  /** Target of the quiz link. On /quiz it points to the flow (/quiz/start). */
+  quizHref?: string;
 };
 
 /**
@@ -68,6 +70,7 @@ export function HomeCta({
   subtitle = "Do 90 minut · online · bez zobowiązań",
   titleClassName = "lg:whitespace-nowrap",
   showQuizLink = true,
+  quizHref = routes.quiz,
 }: HomeCtaProps = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -178,7 +181,7 @@ export function HomeCta({
             </Button>
           )}
           {showQuizLink && (
-            <TextLink href={routes.quiz} tone="light" className="text-text-accent!">
+            <TextLink href={quizHref} tone="light" className="text-text-accent!">
               Nie wiesz, od czego zacząć? Zrób quiz →
             </TextLink>
           )}
