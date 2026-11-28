@@ -21,6 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Absolute URLs for Open Graph images. Set NEXT_PUBLIC_SITE_URL on Vercel (Phase 8).
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Nouriva Health — dietetyka kliniczna i psychodietetyka",
   description: "Nouriva Health — dietetyka kliniczna i psychodietetyka.",
 };

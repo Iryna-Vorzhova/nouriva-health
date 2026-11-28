@@ -121,13 +121,15 @@ export function HomeCta({
             )}
           >
             {/* The photo never moves; the cover above it opens. */}
-            <Image
-              src={ctaPhoto}
-              alt="Uśmiechnięta dietetyczka podczas konsultacji online."
-              fill
-              sizes="(min-width: 1440px) 1398px, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
+            <div className="absolute inset-0">
+              <Image
+                src={ctaPhoto}
+                alt="Uśmiechnięta dietetyczka podczas konsultacji online."
+                fill
+                sizes="(min-width: 1440px) 1398px, 100vw"
+                className="object-cover object-[50%_30%]"
+              />
+            </div>
             <motion.div
               aria-hidden="true"
               className="absolute inset-0 bg-bg-inverse/20"
@@ -165,7 +167,7 @@ export function HomeCta({
       <HLine index={4} className="lg:hidden" />
 
       <GridRow index={4}>
-        <div className="flex flex-col items-center gap-s p-s lg:p-0 lg:py-l">
+        <div className="flex flex-col items-center gap-s p-s lg:p-0 lg:pb-3xl">
           {/* Static mobile version: the star is too narrow, so the button is under it. */}
           {!animate && (
             <Button href={routes.booking} variant="accent" size="xl" className="w-full lg:hidden">
