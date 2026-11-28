@@ -1,5 +1,21 @@
 import type { Metadata } from "next";
+import { Big_Shoulders, Inter } from "next/font/google";
+import { GridAnimator } from "@/components/motion/grid-animator";
 import "./globals.css";
+
+const bigShoulders = Big_Shoulders({
+  variable: "--font-big-shoulders",
+  subsets: ["latin", "latin-ext"],
+  weight: "variable",
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Nouriva Health — dietetyka kliniczna i psychodietetyka",
@@ -8,8 +24,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="pl" className={`${bigShoulders.variable} ${inter.variable} antialiased`}>
+      <body className="flex min-h-svh flex-col">
+        <GridAnimator />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,3 +1,450 @@
 @import "tailwindcss";
 
-/* Design tokens from Figma are added in Phase 2. */
+/*
+ * Design tokens from Figma (Nouriva Health — UI KIT).
+ * Names follow the Figma variables 1:1 (e.g. --color-border-grid).
+ * Mobile values are the default; desktop values start at 1024px
+ * (< 1024 = Phone layout, see the grid note in Figma).
+ */
+
+@theme {
+  /* Reset the Tailwind palette: only Figma colours are available. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Text */
+  --color-text-primary: #091e14;
+  --color-text-secondary: #46745e;
+  --color-text-tertiary: #293b31;
+  --color-text-brand: #185136;
+  --color-text-accent: #e1fe61;
+  --color-text-inverse: #fefcfb;
+  --color-text-on-accent: #091e14;
+  --color-text-disabled: #bbbaba;
+  --color-text-negative: #ef4444;
+
+  /* Backgrounds */
+  --color-bg-page: #f9fbfa;
+  --color-bg-surface: #fefcfb;
+  --color-bg-white: #ffffff;
+  --color-bg-brand: #185136;
+  --color-bg-inverse: #091e14;
+  --color-bg-footer: #293b31;
+  --color-bg-accent: #e1fe61;
+  --color-bg-accent-subtle: #f4f8e1;
+  --color-bg-overlay: #091e14b2;
+  --color-bg-placeholder: #cdcfce;
+  --color-bg-disabled: #f2f2f2;
+
+  /* Buttons */
+  --color-button-accent: #e1fe61;
+  --color-button-accent-hover: #b4cb4e;
+
+  /* Borders */
+  --color-border-default: #185136;
+  --color-border-grid: #749786;
+  --color-border-accent: #e1fe61;
+  --color-border-inverse: #fefcfb;
+  --color-border-negative: #ef4444;
+  --color-border-disabled: #bdbdbd;
+
+  /* Icons and ornaments */
+  --color-icon-primary: #091e14;
+  --color-icon-brand: #185136;
+  --color-icon-accent: #e1fe61;
+  --color-ornament-ink: #091e14;
+  --color-ornament-forest: #185136;
+  --color-ornament-shade: #293b31;
+  --color-ornament-accent: #e1fe61;
+
+  /* Status */
+  --color-status-error: #9d1136;
+  --color-status-success: #168219;
+
+  /* Radius (Figma "Border radius") */
+  --radius-2xs: 2px;
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /*
+   * Breakpoints (Tailwind defaults, in rem so they sort correctly):
+   * Phone < lg (64rem = 1024px), compact desktop lg–xl (80rem = 1280px), desktop ≥ xl.
+   */
+  --breakpoint-2xl: 90rem; /* 1440px */
+
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Values that change between mobile and desktop. */
+:root {
+  --space-padding-xl: 24px;
+  --space-padding-2xl: 24px;
+  --space-padding-3xl: 32px;
+  --space-padding-4xl: 40px;
+  --space-padding-5xl: 40px;
+  --space-padding-page: 20px;
+  --space-padding-section: 40px;
+  --space-gap-xl: 24px;
+  --space-gap-2xl: 24px;
+  --space-gap-3xl: 32px;
+  --space-gap-4xl: 40px;
+  --space-gap-5xl: 40px;
+
+  --font-display-size: 72px;
+  --font-display-lh: 68px;
+  --font-display-ls: 0px;
+  --font-h1-size: 44px;
+  --font-h1-lh: 46px;
+  --font-h1-ls: 0px;
+  --font-h2-size: 36px;
+  --font-h2-lh: 40px;
+  --font-h2-ls: 0px;
+  --font-title-l-size: 34px;
+  --font-title-l-lh: 34px;
+  --font-title-m-size: 40px;
+  --font-title-m-lh: 40px;
+  --font-h3-size: 32px;
+  --font-h3-lh: 38px;
+  --font-h4-size: 24px;
+  --font-h4-lh: 29px;
+  --font-title-s-size: 20px;
+  --font-title-s-lh: 22px;
+  --font-h5-size: 20px;
+  --font-h5-lh: 24px;
+  --font-eyebrow-size: 16px;
+  --font-eyebrow-lh: 18px;
+  --font-body-large-size: 16px;
+  --font-body-large-lh: 24px;
+  --font-body-medium-size: 16px;
+  --font-body-medium-lh: 24px;
+  --font-caption-size: 13px;
+  --font-caption-lh: 18px;
+  --font-body-strong-size: 14px;
+  --font-body-strong-lh: 20px;
+  --font-navi-link-size: 14px;
+  --font-navi-link-lh: 20px;
+
+  --grid-draw-duration: 0.6s;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --space-padding-xl: 28px;
+    --space-padding-2xl: 32px;
+    --space-padding-3xl: 40px;
+    --space-padding-4xl: 48px;
+    --space-padding-5xl: 64px;
+    --space-padding-page: 44px;
+    --space-padding-section: 80px;
+    --space-gap-xl: 28px;
+    --space-gap-2xl: 32px;
+    --space-gap-3xl: 40px;
+    --space-gap-4xl: 48px;
+    --space-gap-5xl: 80px;
+
+    --font-display-size: 176px;
+    --font-display-lh: 185px;
+    --font-display-ls: -2px;
+    --font-h1-size: 80px;
+    --font-h1-lh: 88px;
+    --font-h1-ls: -2px;
+    --font-h2-size: 64px;
+    --font-h2-lh: 70px;
+    --font-h2-ls: -1px;
+    --font-title-l-size: 56px;
+    --font-title-l-lh: 56px;
+    --font-title-m-size: 44px;
+    --font-title-m-lh: 44px;
+    --font-h3-size: 40px;
+    --font-h3-lh: 44px;
+    --font-h4-size: 32px;
+    --font-h4-lh: 38px;
+    --font-title-s-size: 30px;
+    --font-title-s-lh: 33px;
+    --font-h5-size: 24px;
+    --font-h5-lh: 29px;
+    --font-eyebrow-size: 18px;
+    --font-eyebrow-lh: 20px;
+    --font-body-large-size: 20px;
+    --font-body-large-lh: 30px;
+    --font-body-medium-size: 18px;
+    --font-body-medium-lh: 27px;
+    --font-caption-size: 14px;
+    --font-caption-lh: 20px;
+    --font-body-strong-size: 16px;
+    --font-body-strong-lh: 22px;
+    --font-navi-link-size: 16px;
+    --font-navi-link-lh: 16px;
+
+    --grid-draw-duration: 0.9s;
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Spacing tokens: p-xl, gap-gap-3xl, py-section, px-page … */
+  --spacing-none: 0px;
+  --spacing-3xs: 4px;
+  --spacing-2xs: 8px;
+  --spacing-xs: 12px;
+  --spacing-s: 16px;
+  --spacing-m: 20px;
+  --spacing-l: 24px;
+  --spacing-xl: var(--space-padding-xl);
+  --spacing-2xl: var(--space-padding-2xl);
+  --spacing-3xl: var(--space-padding-3xl);
+  --spacing-4xl: var(--space-padding-4xl);
+  --spacing-5xl: var(--space-padding-5xl);
+  --spacing-gap-xl: var(--space-gap-xl);
+  --spacing-gap-2xl: var(--space-gap-2xl);
+  --spacing-gap-3xl: var(--space-gap-3xl);
+  --spacing-gap-4xl: var(--space-gap-4xl);
+  --spacing-gap-5xl: var(--space-gap-5xl);
+  --spacing-page: var(--space-padding-page);
+  --spacing-section: var(--space-padding-section);
+  --spacing-row: 78px;
+}
+
+/* ---------- Typography (Figma text styles) ---------- */
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 900;
+  font-size: var(--font-display-size);
+  line-height: var(--font-display-lh);
+  letter-spacing: var(--font-display-ls);
+  text-transform: uppercase;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 900;
+  font-size: var(--font-h1-size);
+  line-height: var(--font-h1-lh);
+  letter-spacing: var(--font-h1-ls);
+  text-transform: uppercase;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 700;
+  font-size: var(--font-h2-size);
+  line-height: var(--font-h2-lh);
+  letter-spacing: var(--font-h2-ls);
+  text-transform: uppercase;
+}
+@utility type-title-l {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 700;
+  font-size: var(--font-title-l-size);
+  line-height: var(--font-title-l-lh);
+  text-transform: uppercase;
+}
+@utility type-title-m {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 700;
+  font-size: var(--font-title-m-size);
+  line-height: var(--font-title-m-lh);
+}
+@utility type-title-s {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 700;
+  font-size: var(--font-title-s-size);
+  line-height: var(--font-title-s-lh);
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 600;
+  font-size: var(--font-h3-size);
+  line-height: var(--font-h3-lh);
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 600;
+  font-size: var(--font-h4-size);
+  line-height: var(--font-h4-lh);
+}
+@utility type-h5 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 500;
+  font-size: var(--font-h5-size);
+  line-height: var(--font-h5-lh);
+}
+@utility type-h6 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 21px;
+  text-transform: uppercase;
+}
+@utility type-eyebrow {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 500;
+  font-size: var(--font-eyebrow-size);
+  line-height: var(--font-eyebrow-lh);
+  text-transform: uppercase;
+}
+@utility type-label {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 18px;
+}
+@utility type-body-l {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--font-body-large-size);
+  line-height: var(--font-body-large-lh);
+}
+@utility type-body-m {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--font-body-medium-size);
+  line-height: var(--font-body-medium-lh);
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+}
+@utility type-body-s {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+}
+@utility type-body-strong {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--font-body-strong-size);
+  line-height: var(--font-body-strong-lh);
+}
+@utility type-body-strong-s {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-lh);
+}
+@utility type-overline {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 12px;
+  text-transform: uppercase;
+}
+@utility type-navi {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--font-navi-link-size);
+  line-height: var(--font-navi-link-lh);
+}
+@utility type-button {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-border-default);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Grid lines (Vline / Hline) ---------- */
+/*
+ * No-JS fallback: lines are drawn (scale 1) by default.
+ * <GridAnimator> adds .js-grid-anim to <html> after hydration
+ * (only without prefers-reduced-motion). Then lines start at scale 0
+ * and draw once, when their section ([data-grid-section]) enters the viewport.
+ */
+.gridline-h,
+.gridline-v {
+  pointer-events: none;
+  background: var(--color-border-grid);
+}
+.gridline-h {
+  display: block;
+  height: 1px;
+  width: 100%;
+  transform-origin: left;
+}
+.gridline-v {
+  display: block;
+  width: 1px;
+  transform-origin: top;
+}
+
+.js-grid-anim [data-grid-section] .gridline-h {
+  transform: scaleX(0);
+}
+.js-grid-anim [data-grid-section] .gridline-v {
+  transform: scaleY(0);
+}
+.js-grid-anim [data-grid-section] [data-grid-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.js-grid-anim [data-grid-section] :is(.gridline-h, .gridline-v, [data-grid-reveal]) {
+  transition:
+    transform var(--grid-draw-duration) var(--ease-draw),
+    opacity var(--grid-draw-duration) var(--ease-draw);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js-grid-anim [data-grid-section][data-drawn] .gridline-h {
+  transform: scaleX(1);
+}
+.js-grid-anim [data-grid-section][data-drawn] .gridline-v {
+  transform: scaleY(1);
+}
+.js-grid-anim [data-grid-section][data-drawn] [data-grid-reveal] {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--grid-draw-duration) + 200ms + var(--i, 0) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
