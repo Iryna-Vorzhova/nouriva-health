@@ -4,7 +4,7 @@ import { CheckItem } from "@/components/ui/checkbox";
 import { HeroVideo } from "@/components/ui/hero-video";
 import { GridRow, GridSection, HLine, PaddingRow, VLine } from "@/components/ui/grid-lines";
 import { routes } from "@/lib/site";
-import heroPhoto from "../../../../public/images/home/hero-consultation.webp";
+import heroPhoto from "../../../../public/videos/home-hero-poster.webp";
 
 const benefits = [
   "Bez diet i zakazów",
@@ -34,7 +34,7 @@ export function HomeHero() {
         <div className="grid lg:grid-cols-[1fr_auto_333px]">
           <div className="p-3xs">
             <HeroVideo
-              src="/videos/home-hero.mp4"
+              src="/videos/home-hero"
               poster={heroPhoto}
               alt="Kobieta na kanapie rozmawia z dietetyczką podczas konsultacji online na laptopie."
               sizes="(min-width: 1440px) 1056px, (min-width: 1024px) calc(100vw - 424px), calc(100vw - 50px)"

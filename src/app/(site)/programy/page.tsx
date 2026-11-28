@@ -9,7 +9,7 @@ import { ProgramsWhatCanChange } from "@/components/sections/programs/what-can-c
 import { PageHero } from "@/components/sections/shared/page-hero";
 import type { AccordionItem } from "@/components/ui/accordion";
 import { contact } from "@/lib/site";
-import heroImage from "../../../../public/images/programs/hero-online-session.webp";
+import heroImage from "../../../../public/videos/programy-hero-poster.webp";
 
 export const metadata: Metadata = {
   title: "Programy i cennik — Nouriva Health",
@@ -52,11 +52,11 @@ export default function ProgramsPage() {
   return (
     <>
       <PageHero
-        video="/videos/programy-hero.mp4"
+        video="/videos/programy-hero"
         eyebrow="Programy i cennik"
         title="Trzy sposoby, by zacząć pracę nad relacją z jedzeniem"
         image={heroImage}
-        imageAlt="Kobieta na kanapie rozmawia przez laptopa podczas sesji online"
+        imageAlt="Kobieta na kanapie, widziana od tyłu, rozmawia z dietetyczką przez laptopa podczas sesji online"
         text="Każda droga wygląda inaczej. Możesz zacząć od jednej rozmowy — albo wybrać pełny program. Jeśli nie wiesz, zacznij od quizu."
         cta={{ label: "Zobacz programy", href: `#${PROGRAMS_ID}` }}
       />

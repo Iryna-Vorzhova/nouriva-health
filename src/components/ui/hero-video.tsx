@@ -5,7 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 type HeroVideoProps = {
-  /** Video file in /public (mp4). */
+  /**
+   * Video path in /public without the extension, e.g. "/videos/home-hero".
+   * Both files must exist: .webm (VP9, smaller) and .mp4 (H.264, for Safari).
+   * Make them with scripts/compress-video.mjs.
+   */
   src: string;
   /** Still image: shown first (fast LCP) and when the video does not play. */
   poster: StaticImageData;
@@ -49,7 +53,6 @@ export function HeroVideo({ src, poster, alt, sizes, className }: HeroVideoProps
       <Image src={poster} alt={alt} priority sizes={sizes} fill className="object-cover" />
       <video
         ref={videoRef}
-        src={src}
         muted
         loop
         playsInline
@@ -65,7 +68,10 @@ export function HeroVideo({ src, poster, alt, sizes, className }: HeroVideoProps
           "absolute inset-0 size-full object-cover grayscale transition-opacity duration-500",
           ready ? "opacity-100" : "opacity-0",
         )}
-      />
+      >
+        <source src={`${src}.webm`} type="video/webm" />
+        <source src={`${src}.mp4`} type="video/mp4" />
+      </video>
       <button
         type="button"
         onClick={toggle}
