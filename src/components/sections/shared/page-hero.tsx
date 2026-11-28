@@ -1,6 +1,10 @@
 import Image, { type StaticImageData } from "next/image";
 import { Button, type ButtonVariant } from "@/components/ui/button";
+import { HeroVideo } from "@/components/ui/hero-video";
 import { GridRow, GridSection, HLine, PaddingRow, VLine } from "@/components/ui/grid-lines";
+
+const heroSizes =
+  "(min-width: 1440px) 1056px, (min-width: 1024px) calc(100vw - 424px), calc(100vw - 50px)";
 
 type PageHeroProps = {
   /** Small line above the <h1> (H6 style, not a heading). */
@@ -15,6 +19,8 @@ type PageHeroProps = {
   cta?: { label: string; href: string; variant?: ButtonVariant };
   /** Load the photo with high priority (it is the LCP image). Default: true. */
   priority?: boolean;
+  /** Optional looping video (mp4 in /public); the image is its poster. */
+  video?: string;
 };
 
 /**
@@ -29,9 +35,10 @@ export function PageHero({
   text,
   cta,
   priority = true,
+  video,
 }: PageHeroProps) {
   return (
-    <GridSection className="lg:pt-section">
+    <GridSection>
       <GridRow index={1}>
         <div
           data-grid-reveal=""
@@ -46,13 +53,23 @@ export function PageHero({
       <GridRow index={2}>
         <div className="grid lg:grid-cols-[1fr_auto_333px]">
           <div className="p-3xs">
-            <Image
-              src={image}
-              alt={imageAlt}
-              priority={priority}
-              sizes="(min-width: 1440px) 1056px, (min-width: 1024px) calc(100vw - 424px), calc(100vw - 50px)"
-              className="aspect-[340/268] w-full rounded-xs object-cover lg:aspect-[1056/790]"
-            />
+            {video ? (
+              <HeroVideo
+                src={video}
+                poster={image}
+                alt={imageAlt}
+                sizes={heroSizes}
+                className="aspect-[340/268] w-full lg:aspect-[1056/790]"
+              />
+            ) : (
+              <Image
+                src={image}
+                alt={imageAlt}
+                priority={priority}
+                sizes={heroSizes}
+                className="aspect-[340/268] w-full rounded-xs object-cover lg:aspect-[1056/790]"
+              />
+            )}
           </div>
           <HLine index={3} className="lg:hidden" />
           <VLine index={3} className="hidden lg:block" />

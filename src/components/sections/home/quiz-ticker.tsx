@@ -122,7 +122,7 @@ function TickerTrack({
     >
       {[0, 1].map((copy) =>
         items.map((persona) => (
-          <div key={`${copy}-${persona.id}`} className={vertical ? "pb-s" : "pr-2xs"}>
+          <div key={`${copy}-${persona.id}`} className={vertical ? "pb-s" : "pr-s"}>
             <PersonaCard persona={persona} />
           </div>
         )),
@@ -185,7 +185,7 @@ export function HomeQuiz({
           {/* Decoration: hidden from screen readers, cards are not links. */}
           <div
             aria-hidden="true"
-            className="quiz-ticker h-[246px] overflow-hidden p-3xs lg:grid lg:h-full lg:grid-cols-[minmax(0,265px)_minmax(0,265px)] lg:gap-x-[41px] lg:p-0 lg:pl-xs"
+            className="quiz-ticker h-[270px] overflow-hidden p-s lg:grid lg:h-full lg:grid-cols-2 lg:gap-x-s lg:px-s lg:py-0"
           >
             <TickerTrack items={personas} direction="left" className="lg:hidden" />
             <TickerTrack items={columnUp} direction="up" className="hidden lg:flex" />

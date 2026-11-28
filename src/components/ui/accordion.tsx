@@ -6,8 +6,8 @@ import { PlusToggle } from "./plus-toggle";
 
 export type AccordionItem = {
   question: string;
-  /** One or more paragraphs. */
-  answer: string | string[];
+  /** One paragraph (text or JSX with links) or several paragraphs. */
+  answer: React.ReactNode | string[];
 };
 
 type AccordionProps = {
@@ -42,13 +42,15 @@ export function Accordion({
         const isOpen = open === i;
         const buttonId = `${baseId}-q${i}`;
         const panelId = `${baseId}-a${i}`;
-        const paragraphs = Array.isArray(item.answer) ? item.answer : [item.answer];
+        const paragraphs: React.ReactNode[] = Array.isArray(item.answer)
+          ? item.answer
+          : [item.answer];
         return (
           <div
             key={item.question}
             className={cn(
               "rounded-xs border border-border-accent transition-colors duration-300",
-              tone === "light" ? "bg-bg-surface" : isOpen ? "bg-bg-page" : "bg-bg-brand",
+              tone === "light" || isOpen ? "bg-bg-surface" : "bg-bg-brand",
             )}
           >
             <Heading>
@@ -88,8 +90,8 @@ export function Accordion({
                     isOpen ? "opacity-100" : "opacity-0",
                   )}
                 >
-                  {paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
+                  {paragraphs.map((p, index) => (
+                    <p key={index}>{p}</p>
                   ))}
                 </div>
               </div>

@@ -241,13 +241,37 @@ export default function DevUiPage() {
               name="demo-consent"
               label="Zgadzam się na przetwarzanie e-maila w celu wysyłki przewodnika. Polityka prywatności (RODO)."
             />
+            <Checkbox
+              name="demo-checked"
+              defaultChecked
+              label="Zaznaczony (tylko demo stanu — zgody nigdy nie są zaznaczone domyślnie)"
+            />
+            <Checkbox
+              name="demo-error"
+              error="Zaznacz zgodę, żeby otrzymać przewodnik."
+              label="Stan błędu"
+            />
+            <Checkbox name="demo-disabled" disabled label="Wyłączony" />
           </div>
-          <div className="max-w-[560px] bg-bg-footer p-l">
+          <div className="flex max-w-[560px] flex-col gap-s bg-bg-footer p-l">
             <Checkbox
               name="demo-consent-dark"
               tone="light"
               label="Zgadzam się na przetwarzanie e-maila w celu wysyłki przewodnika. Polityka prywatności (RODO)."
             />
+            <Checkbox
+              name="demo-dark-checked"
+              tone="light"
+              defaultChecked
+              label="Zaznaczony (demo)"
+            />
+            <Checkbox
+              name="demo-dark-error"
+              tone="light"
+              error="Zaznacz zgodę."
+              label="Stan błędu"
+            />
+            <Checkbox name="demo-dark-disabled" tone="light" disabled label="Wyłączony" />
           </div>
           <ul className="flex flex-col gap-xs">
             <CheckItem>No diets or restrictions</CheckItem>

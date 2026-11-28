@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- SVG illustration */
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { CheckItem } from "@/components/ui/checkbox";
+import { HeroVideo } from "@/components/ui/hero-video";
 import { GridRow, GridSection, HLine, PaddingRow, VLine } from "@/components/ui/grid-lines";
 import { routes } from "@/lib/site";
 import heroPhoto from "../../../../public/images/home/hero-consultation.webp";
@@ -16,7 +16,7 @@ const benefits = [
 /** Home — "Section hero" (desktop 2652:417, mobile 2658:103). */
 export function HomeHero() {
   return (
-    <GridSection className="lg:pt-section">
+    <GridSection>
       {/* Tag line: eyebrow + the only <h1> */}
       <GridRow index={1}>
         <div
@@ -33,12 +33,12 @@ export function HomeHero() {
       <GridRow index={2}>
         <div className="grid lg:grid-cols-[1fr_auto_333px]">
           <div className="p-3xs">
-            <Image
-              src={heroPhoto}
+            <HeroVideo
+              src="/videos/home-hero.mp4"
+              poster={heroPhoto}
               alt="Kobieta na kanapie rozmawia z dietetyczką podczas konsultacji online na laptopie."
-              priority
               sizes="(min-width: 1440px) 1056px, (min-width: 1024px) calc(100vw - 424px), calc(100vw - 50px)"
-              className="aspect-[340/268] w-full rounded-xs object-cover lg:aspect-[1056/790]"
+              className="aspect-[340/268] w-full lg:aspect-[1056/790]"
             />
           </div>
           <HLine index={3} className="lg:hidden" />

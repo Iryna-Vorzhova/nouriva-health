@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import { HomeCta } from "@/components/sections/home/cta-star";
+import { HomeFaq } from "@/components/sections/home/faq";
+import { HomeProgramsTeaser } from "@/components/sections/home/programs-teaser";
+import { HomeQuiz } from "@/components/sections/home/quiz-ticker";
+import { ProgramsHowWeWork } from "@/components/sections/programs/how-we-work";
+import { pricingPrograms } from "@/components/sections/programs/pricing-data";
+import { ProgramsWhatCanChange } from "@/components/sections/programs/what-can-change";
+import { PageHero } from "@/components/sections/shared/page-hero";
+import type { AccordionItem } from "@/components/ui/accordion";
+import { contact } from "@/lib/site";
+import heroImage from "../../../../public/images/programs/hero-online-session.webp";
+
+export const metadata: Metadata = {
+  title: "Programy i cennik — Nouriva Health",
+  description:
+    "Trzy sposoby, by zacząć pracę nad relacją z jedzeniem: pierwsza konsultacja (270 zł), Start — 4 sesje (760 zł) i Program 8-tygodniowy (1 390 zł). Wszystko online.",
+};
+
+/** Id of the programs section (target of the hero button). */
+const PROGRAMS_ID = "programy";
+
+// Questions and answers: copied from Figma (2736:8758).
+// TODO: Figma has the placeholder „[Odpowiedź do uzupełnienia]” for answers 3, 4 and 5.
+// Ask the client for these answers.
+const programsFaq: AccordionItem[] = [
+  {
+    question: "Co jest w cenie?",
+    answer: "Każda karta powyżej pokazuje dokładnie, co zawiera pakiet. Bez ukrytych dopłat.",
+  },
+  {
+    question: "Ile trwa jedna sesja?",
+    answer:
+      "Pierwsza sesja trwa do 90 minut, kolejne 50 minut. Spotykamy się co tydzień, online — przez Zoom lub Google Meet.",
+  },
+  { question: "Czy mogę zmienić pakiet w trakcie?", answer: "" },
+  { question: "Jak przełożyć lub odwołać sesję?", answer: "" },
+  { question: "Co, jeśli nie poczuję, że to dla mnie?", answer: "" },
+  {
+    question: "Jak płacę? Czy można w ratach?",
+    answer: "Płacisz BLIK-iem, kartą lub przelewem. Pakiety można opłacić w 2 ratach.",
+  },
+  {
+    question: "Z czym nie pracuję?",
+    answer:
+      "Jestem dietetyczką kliniczną i psychodietetyczką — pracuję na styku żywienia i psychologii. Nie prowadzę psychoterapii. Jeśli w trakcie współpracy okaże się, że wsparcie terapeutyczne byłoby pomocne, powiem ci o tym otwarcie i pomogę znaleźć odpowiednią osobę.",
+  },
+];
+
+/** „Programy i cennik” — Figma desktop 2736:8029, mobile 2739:9773. */
+export default function ProgramsPage() {
+  return (
+    <>
+      <PageHero
+        video="/videos/programy-hero.mp4"
+        eyebrow="Programy i cennik"
+        title="Trzy sposoby, by zacząć pracę nad relacją z jedzeniem"
+        image={heroImage}
+        imageAlt="Kobieta na kanapie rozmawia przez laptopa podczas sesji online"
+        text="Każda droga wygląda inaczej. Możesz zacząć od jednej rozmowy — albo wybrać pełny program. Jeśli nie wiesz, zacznij od quizu."
+        cta={{ label: "Zobacz programy", href: `#${PROGRAMS_ID}` }}
+      />
+      <HomeProgramsTeaser
+        id={PROGRAMS_ID}
+        title="Wybierz głębokość pracy"
+        lead={
+          <>
+            Nie wiesz, który format jest dla ciebie? Napisz — każdą wiadomość czytam sama:{" "}
+            <a
+              href={`mailto:${contact.email}`}
+              className="underline decoration-1 underline-offset-4 transition-colors hover:text-text-accent"
+            >
+              {contact.email}
+            </a>
+          </>
+        }
+        items={pricingPrograms}
+        helperText="Nie wiesz, który format jest dla ciebie? Quiz pomoże to ustalić — 2 minuty, bez rejestracji."
+        helperNote="Ceny w zł · płatność BLIK-iem, kartą lub przelewem · pakiety można opłacić w 2 ratach"
+      />
+      <ProgramsHowWeWork />
+      <ProgramsWhatCanChange />
+      <HomeFaq
+        title="Zanim zdecydujesz"
+        mailTitle="Nadal nie wiesz?"
+        mailText="Napisz — każdą wiadomość czytam sama."
+        tone="dark"
+        items={programsFaq}
+        lead="Pytania, które często padają przed rezerwacją. Jeśli twojego tu nie ma — napisz."
+      />
+      <HomeQuiz
+        title="Nie wiesz, który pakiet wybrać?"
+        lead="Zrób 2-minutowy quiz — 8 pytań, wynik od razu, bez rejestracji i bez oceniania."
+      />
+      <HomeCta />
+    </>
+  );
+}

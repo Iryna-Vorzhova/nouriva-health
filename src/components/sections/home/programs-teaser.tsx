@@ -162,10 +162,48 @@ export function ProgramCard({ program, className }: { program: Program; classNam
 
 /* ---------- Section ---------- */
 
-/** Home — "Section Programs Teaser" (desktop 2652:540, mobile 2658:483). */
-export function HomeProgramsTeaser() {
+type HomeProgramsTeaserProps = {
+  /** Id of the <section> (anchor target, e.g. "Zobacz programy" on /programy). */
+  id?: string;
+  /** <h2> text. Default: the Home heading. */
+  title?: React.ReactNode;
+  /** Text next to the heading. Default: the Home lead (Phone and Desktop copy differ). */
+  lead?: React.ReactNode;
+  /** Cards to show. Default: `programs` (the Home cards). */
+  items?: Program[];
+  /** Main line of the quiz helper row. */
+  helperText?: React.ReactNode;
+  /** Small line about prices and payments in the quiz helper row. */
+  helperNote?: React.ReactNode;
+};
+
+const homeLead = (
+  <>
+    {/* The copy differs between the Phone and Desktop mockups. */}
+    <span className="lg:hidden">
+      Od jednej konsultacji do 8-tygodniowego programu — wybierz to, co pasuje do twojego momentu.
+    </span>
+    <span className="hidden lg:inline">
+      Od jednej rozmowy do 8-tygodniowego programu. Wybierz to, co pasuje do twojego momentu.
+    </span>
+  </>
+);
+
+/**
+ * Home — "Section Programs Teaser" (desktop 2652:540, mobile 2658:483).
+ * /programy reuses it (2736:8646) with its own heading, lead, cards and helper texts.
+ */
+export function HomeProgramsTeaser({
+  id,
+  title = "Trzy sposoby wspólnej pracy",
+  lead = homeLead,
+  items = programs,
+  helperText = "Nie wiesz, która opcja jest dla ciebie? Quiz pomoże to ustalić — 2 minuty, bez rejestracji.",
+  helperNote = "Ceny w zł · BLIK, karta lub przelew · pakiety można opłacić w ratach",
+}: HomeProgramsTeaserProps = {}) {
+  const titleId = id ? `${id}-title` : "programs-teaser-title";
   return (
-    <GridSection className="bg-bg-brand" aria-labelledby="programs-teaser-title">
+    <GridSection id={id} className="bg-bg-brand" aria-labelledby={titleId}>
       <GridRow index={1} className="h-10 lg:h-row" aria-hidden="true" />
       <HLine index={1} />
 
@@ -175,20 +213,10 @@ export function HomeProgramsTeaser() {
           data-grid-reveal=""
           className="flex flex-col gap-s p-s text-text-inverse lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-x-gap-5xl lg:gap-y-l lg:p-3xl"
         >
-          <h2 id="programs-teaser-title" className="type-h2 lg:min-w-[280px] lg:flex-1">
-            Trzy sposoby wspólnej pracy
+          <h2 id={titleId} className="type-h2 lg:min-w-[280px] lg:flex-1">
+            {title}
           </h2>
-          <p className="type-body lg:w-[420px] lg:type-body-l">
-            {/* The copy differs between the Phone and Desktop mockups. */}
-            <span className="lg:hidden">
-              Od jednej konsultacji do 8-tygodniowego programu — wybierz to, co pasuje do twojego
-              momentu.
-            </span>
-            <span className="hidden lg:inline">
-              Od jednej rozmowy do 8-tygodniowego programu. Wybierz to, co pasuje do twojego
-              momentu.
-            </span>
-          </p>
+          <p className="type-body lg:w-[420px] lg:type-body-l">{lead}</p>
         </div>
       </GridRow>
       <HLine index={3} />
@@ -196,7 +224,7 @@ export function HomeProgramsTeaser() {
       {/* Cards: one column on Phone, three columns from lg */}
       <GridRow index={3}>
         <div className="flex flex-col lg:grid lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          {programs.map((program, i) => (
+          {items.map((program, i) => (
             <Fragment key={program.slug}>
               {i > 0 && (
                 <>
@@ -224,13 +252,8 @@ export function HomeProgramsTeaser() {
           className="flex flex-col gap-xs p-s lg:min-h-[110px] lg:flex-row lg:items-center lg:justify-between lg:gap-l lg:px-3xl lg:py-xl"
         >
           <div className="flex flex-col gap-xs text-text-inverse lg:gap-3xs">
-            <p className="type-body-l">
-              Nie wiesz, która opcja jest dla ciebie? Quiz pomoże to ustalić — 2 minuty, bez
-              rejestracji.
-            </p>
-            <p className="-order-1 type-caption lg:order-none">
-              Ceny w zł · BLIK, karta lub przelew · pakiety można opłacić w ratach
-            </p>
+            <p className="type-body-l">{helperText}</p>
+            <p className="-order-1 type-caption lg:order-none">{helperNote}</p>
           </div>
           <TextLink
             href={routes.quiz}

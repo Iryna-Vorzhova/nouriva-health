@@ -1,22 +1,61 @@
+import Link from "next/link";
 import { Accordion, type AccordionItem } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { GridRow, GridSection, HLine, VLine } from "@/components/ui/grid-lines";
-import { contact } from "@/lib/site";
+import { contact, routes } from "@/lib/site";
 
-// Questions and the first answer: copied from Figma.
-// TODO: Figma has text only for the first answer (the other answer layers are empty
-// and hidden). Ask the client for answers 2–6.
+// Questions from Figma (2652:795); answers 2–6 given by the client.
+const linkClass =
+  "font-medium text-text-brand underline underline-offset-4 hover:text-text-secondary";
+
 const homeFaq: AccordionItem[] = [
   {
     question: "Czy mój problem jest wystarczająco poważny, żeby szukać pomocy?",
     answer:
       "Tak. Nie musisz być w kryzysie, żeby zasługiwać na wsparcie. Jeśli relacja z jedzeniem zajmuje dużo miejsca w twojej głowie i trudno sobie z nią poradzić — to wystarczający powód, żeby o tym porozmawiać.",
   },
-  { question: "Jak wygląda pierwsza sesja?", answer: "" },
-  { question: "Czy będę musiała liczyć kalorie albo trzymać się jadłospisu?", answer: "" },
-  { question: "Ile to kosztuje?", answer: "" },
-  { question: "Jak długo będziemy pracować?", answer: "" },
-  { question: "Czym różnisz się od psychologa? Z czym nie pracujesz?", answer: "" },
+  {
+    question: "Jak wygląda pierwsza sesja?",
+    answer:
+      "To przede wszystkim rozmowa — do 90 minut, online przez Zoom lub Google Meet. Opowiadasz o sobie tyle, ile chcesz, w swoim tempie. Bez testów, bez ważenia, bez oceniania. Moim celem jest zrozumieć, gdzie jesteś i co jest dla ciebie najważniejsze.",
+  },
+  {
+    question: "Czy będę musiała liczyć kalorie albo trzymać się jadłospisu?",
+    answer:
+      "Nie. Moje podejście nie opiera się na ograniczeniach ani gotowych planach. Pracujemy nad zrozumieniem twojej relacji z jedzeniem — a nie nad kontrolowaniem tego, co jesz.",
+  },
+  {
+    question: "Ile to kosztuje?",
+    answer: (
+      <>
+        Pierwsza konsultacja (do 90 minut) kosztuje 270 zł. Ceny pakietów znajdziesz na stronie{" "}
+        <Link href={routes.programs} className={linkClass}>
+          Programy i cennik
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "Jak długo będziemy pracować?",
+    answer:
+      "To zależy od twoich potrzeb. Możemy zacząć od jednej sesji i sprawdzić, czy to dla ciebie, albo wybrać pakiet 4 lub 8 sesji na głębszą pracę. Nie ma minimalnego zobowiązania.",
+  },
+  {
+    question: "Czym różnisz się od psychologa? Z czym nie pracujesz?",
+    answer: (
+      <>
+        Jestem dietetyczką kliniczną i psychodietetyczką — pracuję na styku żywienia i psychologii.
+        Nie prowadzę psychoterapii ani leczenia stanów, które wymagają opieki lekarskiej. Jeśli w
+        trakcie pracy okaże się, że potrzebujesz takiego wsparcia, powiem ci o tym otwarcie i pomogę
+        znaleźć odpowiednią osobę lub miejsce (zobacz:{" "}
+        <Link href={routes.help} className={linkClass}>
+          Gdzie szukać pomocy
+        </Link>
+        ).
+      </>
+    ),
+  },
 ];
 
 type HomeFaqProps = {
@@ -24,6 +63,13 @@ type HomeFaqProps = {
   items?: AccordionItem[];
   /** Text next to the heading. */
   lead?: React.ReactNode;
+  /** Section heading. */
+  title?: React.ReactNode;
+  /** Mail box texts. */
+  mailTitle?: React.ReactNode;
+  mailText?: React.ReactNode;
+  /** Accordion colours: "dark" (Figma 2652:795: closed items brand, open item light). */
+  tone?: "light" | "dark";
 };
 
 /**
@@ -38,6 +84,10 @@ export function HomeFaq({
       Jeśli nie znajdziesz tu odpowiedzi — napisz, chętnie pomogę.
     </>
   ),
+  title = "O co często pytacie",
+  mailTitle = "Masz inne pytanie?",
+  mailText = "Napisz — odpowiem w ciągu 48 godzin.",
+  tone = "dark",
 }: HomeFaqProps = {}) {
   return (
     <GridSection className="bg-bg-accent-subtle">
@@ -50,7 +100,7 @@ export function HomeFaq({
           data-grid-reveal=""
           className="flex flex-col gap-s p-s text-text-primary lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-gap-5xl lg:gap-y-l lg:p-3xl"
         >
-          <h2 className="type-h2 lg:min-w-[280px] lg:flex-1">O co często pytacie</h2>
+          <h2 className="type-h2 lg:min-w-[280px] lg:flex-1">{title}</h2>
           <p className="type-body lg:w-[420px] lg:type-body-l">{lead}</p>
         </div>
       </GridRow>
@@ -60,7 +110,7 @@ export function HomeFaq({
       <GridRow index={2}>
         <div className="flex flex-col lg:grid lg:grid-cols-[354px_auto_1fr]">
           <div data-grid-reveal="" className="p-3xs lg:order-3 lg:p-0">
-            <Accordion items={items} defaultOpen={0} headingLevel="h3" tone="light" />
+            <Accordion items={items} defaultOpen={0} headingLevel="h3" tone={tone} />
           </div>
           <HLine index={3} className="lg:hidden" />
           <VLine index={3} className="hidden lg:order-2 lg:block" />
@@ -70,8 +120,8 @@ export function HomeFaq({
               className="flex flex-col gap-8 rounded-xs bg-bg-inverse p-m text-text-inverse"
             >
               <div className="flex flex-col gap-s">
-                <p className="type-h5">Masz inne pytanie?</p>
-                <p className="type-body">Napisz — odpowiem w ciągu 48 godzin.</p>
+                <p className="type-h5">{mailTitle}</p>
+                <p className="type-body">{mailText}</p>
               </div>
               <Button href={`mailto:${contact.email}`} variant="secondary" className="w-full">
                 {contact.email}
