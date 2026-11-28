@@ -7,6 +7,8 @@ import { useEffect } from "react";
  * Lines are visible by default (no-JS fallback). This component adds
  * `.js-grid-anim` to <html> after hydration, so lines start at scale 0,
  * then sets `data-drawn` on each `[data-grid-section]` once (amount 0.2).
+ * Sections use suppressHydrationWarning: this attribute can be set
+ * before a streamed part of the page hydrates.
  * With prefers-reduced-motion it does nothing: lines stay drawn.
  */
 export function GridAnimator() {

@@ -39,7 +39,12 @@ type GridSectionProps = React.ComponentProps<"section"> & {
  */
 export function GridSection({ className, wrapperClassName, children, ...props }: GridSectionProps) {
   return (
-    <section data-grid-section="" className={cn("w-full", className)} {...props}>
+    <section
+      data-grid-section=""
+      suppressHydrationWarning
+      className={cn("w-full", className)}
+      {...props}
+    >
       <div className={cn("mx-auto w-full max-w-[1440px] px-5", wrapperClassName)}>{children}</div>
     </section>
   );

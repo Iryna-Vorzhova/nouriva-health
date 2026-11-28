@@ -11,6 +11,10 @@ type InputProps = Omit<React.ComponentProps<"input">, "size"> & {
   /** "light" for dark sections (label in light text). */
   tone?: "dark" | "light";
   wrapperClassName?: string;
+  /** "solid": white field with a dark placeholder (mail bar on a dark section). */
+  variant?: "default" | "solid";
+  /** md = 46px (UI KIT), lg = 48px mobile / 50px desktop (mail bar). */
+  fieldSize?: "md" | "lg";
 };
 
 /**
@@ -27,6 +31,8 @@ export function Input({
   tone = "dark",
   className,
   wrapperClassName,
+  variant = "default",
+  fieldSize = "md",
   disabled,
   ...props
 }: InputProps) {
@@ -47,13 +53,16 @@ export function Input({
       </label>
       <div
         className={cn(
-          "relative flex h-[46px] items-center gap-2xs rounded-xs border px-xs transition-colors",
+          "relative flex items-center gap-2xs rounded-xs border px-xs transition-colors",
+          fieldSize === "lg" ? "h-12 lg:h-[50px]" : "h-[46px]",
           "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-border-accent",
           disabled
             ? "border-border-disabled bg-bg-disabled text-border-disabled"
             : error
               ? "border-border-negative bg-bg-white text-text-negative"
-              : "border-border-default bg-bg-surface text-text-brand hover:bg-bg-white has-[input:focus]:bg-bg-white has-[input:not(:placeholder-shown)]:bg-bg-white",
+              : variant === "solid"
+                ? "border-border-default bg-bg-white text-text-brand"
+                : "border-border-default bg-bg-surface text-text-brand hover:bg-bg-white has-[input:focus]:bg-bg-white has-[input:not(:placeholder-shown)]:bg-bg-white",
           className,
         )}
       >
@@ -64,7 +73,10 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId}
           className={cn(
-            "h-full min-w-0 flex-1 bg-transparent type-body outline-none placeholder:text-text-disabled disabled:placeholder:text-border-disabled",
+            "h-full min-w-0 flex-1 bg-transparent type-body outline-none disabled:placeholder:text-border-disabled",
+            variant === "solid"
+              ? "placeholder:text-text-tertiary"
+              : "placeholder:text-text-disabled",
             error ? "text-text-negative" : "text-text-primary",
           )}
           {...props}

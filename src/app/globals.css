@@ -190,7 +190,6 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
   /* Spacing tokens: p-xl, gap-gap-3xl, py-section, px-page … */
-  --spacing-none: 0px;
   --spacing-3xs: 4px;
   --spacing-2xs: 8px;
   --spacing-xs: 12px;
@@ -380,6 +379,11 @@
     color: var(--color-text-primary);
     font-family: var(--font-sans);
   }
+  /* In the base layer, so utilities like hidden / lg:block win. */
+  .gridline-h,
+  .gridline-v {
+    display: block;
+  }
   :focus-visible {
     outline: 2px solid var(--color-border-default);
     outline-offset: 2px;
@@ -399,13 +403,11 @@
   background: var(--color-border-grid);
 }
 .gridline-h {
-  display: block;
   height: 1px;
   width: 100%;
   transform-origin: left;
 }
 .gridline-v {
-  display: block;
   width: 1px;
   transform-origin: top;
 }
