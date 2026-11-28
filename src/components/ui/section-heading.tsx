@@ -29,7 +29,7 @@ export function SectionHeading({
     <div
       data-grid-reveal=""
       className={cn(
-        "flex flex-wrap items-end justify-between gap-x-gap-5xl gap-y-l p-3xl",
+        "flex flex-wrap items-end justify-between gap-x-gap-5xl gap-y-s px-s py-l lg:gap-y-l lg:p-3xl",
         tone === "light" ? "text-text-inverse" : "text-text-primary",
         className,
       )}

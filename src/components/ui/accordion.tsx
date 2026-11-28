@@ -16,6 +16,11 @@ type AccordionProps = {
   defaultOpen?: number | null;
   /** Heading level of the questions. In a section with an <h2> this is h3. */
   headingLevel?: "h3" | "h4";
+  /**
+   * "dark" (UI KIT): closed items are brand green. "light" (Home FAQ):
+   * all items on the surface colour, closed toggle is a filled brand circle.
+   */
+  tone?: "dark" | "light";
   className?: string;
 };
 
@@ -24,6 +29,7 @@ export function Accordion({
   items,
   defaultOpen = 0,
   headingLevel = "h3",
+  tone = "dark",
   className,
 }: AccordionProps) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
@@ -42,7 +48,7 @@ export function Accordion({
             key={item.question}
             className={cn(
               "rounded-xs border border-border-accent transition-colors duration-300",
-              isOpen ? "bg-bg-page" : "bg-bg-brand",
+              tone === "light" ? "bg-bg-surface" : isOpen ? "bg-bg-page" : "bg-bg-brand",
             )}
           >
             <Heading>
@@ -57,12 +63,12 @@ export function Accordion({
                 <span
                   className={cn(
                     "flex-1 type-h4 transition-colors duration-300",
-                    isOpen ? "text-text-primary" : "text-text-inverse",
+                    isOpen || tone === "light" ? "text-text-primary" : "text-text-inverse",
                   )}
                 >
                   {item.question}
                 </span>
-                <PlusToggle open={isOpen} />
+                <PlusToggle open={isOpen} tone={tone === "light" ? "filled" : "light"} />
               </button>
             </Heading>
             <div
@@ -78,7 +84,7 @@ export function Accordion({
               <div className="overflow-hidden">
                 <div
                   className={cn(
-                    "flex flex-col gap-[18px] py-m pr-[62px] pl-m type-body-l text-text-primary transition-opacity duration-300",
+                    "flex flex-col gap-[18px] py-m pr-s pl-m lg:pr-[62px] type-body-l text-text-primary transition-opacity duration-300",
                     isOpen ? "opacity-100" : "opacity-0",
                   )}
                 >

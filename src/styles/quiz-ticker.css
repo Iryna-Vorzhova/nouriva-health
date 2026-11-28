@@ -1,0 +1,62 @@
+/*
+ * Home — persona ticker in the quiz section (Figma note 2690:3760).
+ * Each track holds the card list twice, so a move of -50% loops without a jump.
+ * Mobile (< 1024px): one row moves left. Desktop: two columns move in
+ * opposite directions (column 1 up, column 2 down). About 40 s per loop.
+ * Pure CSS, no JS. Pause on hover. Reduced motion: the cards stand still.
+ */
+
+.quiz-ticker-track {
+  animation: quiz-ticker-left 40s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .quiz-ticker-track {
+    animation-name: quiz-ticker-up;
+    /* Start position from the mockup: column 1 is moved 140px up (loop: 3 × 356px). */
+    animation-delay: calc(-40s * 140 / 1068);
+  }
+  .quiz-ticker-track[data-direction="down"] {
+    animation-name: quiz-ticker-down;
+    /* Column 2 is moved 40px up (loop: 2 × 356px). */
+    animation-delay: calc(-40s * 672 / 712);
+  }
+}
+
+.quiz-ticker:hover .quiz-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-ticker-track {
+    animation: none;
+  }
+}
+
+@keyframes quiz-ticker-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes quiz-ticker-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes quiz-ticker-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

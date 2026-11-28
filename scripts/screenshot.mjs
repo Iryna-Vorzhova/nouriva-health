@@ -19,6 +19,16 @@ for (const vp of viewports) {
   });
   await page.goto(base + path, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  // Scroll through the page so lazy images load, then go back to the top.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
   const file = `.verification/${name}-${vp.label}.png`;
   await page.screenshot({ path: file, fullPage: true });
   const overflow = await page.evaluate(

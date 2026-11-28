@@ -27,7 +27,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${bigShoulders.variable} ${inter.variable} antialiased`}>
+    <html
+      lang="pl"
+      data-scroll-behavior="smooth"
+      className={`${bigShoulders.variable} ${inter.variable} antialiased`}
+    >
       <body className="flex min-h-svh flex-col">
         <GridAnimator />
         {children}

@@ -3,8 +3,8 @@ import { Icon } from "./icon";
 
 type PlusToggleProps = {
   open: boolean;
-  /** Colour of the plus when closed: on a dark background it is light. */
-  tone?: "light" | "dark";
+  /** Closed state: "light" plus on a dark bg, "dark" plus, or "filled" (brand circle, light plus). */
+  tone?: "light" | "dark" | "filled";
   className?: string;
 };
 
@@ -20,9 +20,11 @@ export function PlusToggle({ open, tone = "light", className }: PlusToggleProps)
         "relative inline-flex size-8 shrink-0 items-center justify-center rounded-pill border border-border-accent transition-colors duration-300",
         open
           ? "bg-bg-accent text-text-primary"
-          : tone === "light"
-            ? "text-text-inverse"
-            : "text-text-primary",
+          : tone === "filled"
+            ? "bg-bg-brand text-text-inverse"
+            : tone === "light"
+              ? "text-text-inverse"
+              : "text-text-primary",
         "group-hover/toggle:bg-bg-accent group-hover/toggle:text-text-primary",
         className,
       )}
