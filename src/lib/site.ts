@@ -7,6 +7,8 @@ export const routes = {
   articles: "/artykuly",
   quiz: "/quiz",
   booking: "/umow-konsultacje",
+  bookingConfirmation: "/umow-konsultacje/potwierdzenie",
+  quizThanks: "/quiz/dziekujemy",
   guideThanks: "/przewodnik/dziekujemy",
   // TODO: these pages are not in Figma yet. Links in the footer point here.
   privacy: "/polityka-prywatnosci",

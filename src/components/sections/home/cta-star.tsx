@@ -46,6 +46,8 @@ type HomeCtaProps = {
   subtitle?: React.ReactNode;
   /** Classes for the heading. Default keeps the Home heading on one line. */
   titleClassName?: string;
+  /** The quiz text link under the star. Hidden on the 404 page (quiz is right above). */
+  showQuizLink?: boolean;
 };
 
 /**
@@ -65,6 +67,7 @@ export function HomeCta({
   ),
   subtitle = "Do 90 minut · online · bez zobowiązań",
   titleClassName = "lg:whitespace-nowrap",
+  showQuizLink = true,
 }: HomeCtaProps = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -174,9 +177,11 @@ export function HomeCta({
               Umów konsultację
             </Button>
           )}
-          <TextLink href={routes.quiz} tone="light" className="text-text-accent!">
-            Nie wiesz, od czego zacząć? Zrób quiz →
-          </TextLink>
+          {showQuizLink && (
+            <TextLink href={routes.quiz} tone="light" className="text-text-accent!">
+              Nie wiesz, od czego zacząć? Zrób quiz →
+            </TextLink>
+          )}
         </div>
       </GridRow>
       <HLine index={5} />

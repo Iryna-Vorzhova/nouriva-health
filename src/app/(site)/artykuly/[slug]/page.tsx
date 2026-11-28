@@ -22,7 +22,10 @@ export async function generateMetadata({
 }: PageProps<"/artykuly/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticle(slug);
-  if (!article) notFound();
+  if (!article) {
+    // Unknown slug: give the 404 page its title before notFound().
+    return { title: "Nie znaleziono strony — Nouriva Health", robots: { index: false } };
+  }
   const { meta } = article;
   return {
     title: `${meta.title} — Nouriva Health`,
