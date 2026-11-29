@@ -7,12 +7,14 @@ import { BookingExpectations } from "@/components/sections/booking/expectations"
 import { HomeFaq } from "@/components/sections/home/faq";
 import { HomeQuiz } from "@/components/sections/home/quiz-ticker";
 import type { AccordionItem } from "@/components/ui/accordion";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Umów konsultację — Nouriva Health",
+export const metadata: Metadata = pageMetadata({
+  title: "Umów konsultację",
   description:
     "Umów pierwszą rozmowę: do 90 minut, online przez Zoom lub Google Meet, 270 zł. Wybierz termin, który ci pasuje — bez dalszych zobowiązań i bez przygotowań.",
-};
+  path: "/umow-konsultacje",
+});
 
 // Questions and answers: Figma 2765:29882 („A jeśli…?”).
 const bookingFaq: AccordionItem[] = [

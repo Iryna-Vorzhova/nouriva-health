@@ -26,7 +26,14 @@ export function categoryHref(categorySlug: string) {
  * "Article card" from the UI KIT (2751:1067). Desktop: 380px photo, mobile: 220px.
  * The title link covers the whole card (stretched link), so there is one link per card.
  */
-export function ArticleCard({ article }: { article: ArticleCardData }) {
+export function ArticleCard({
+  article,
+  priority = false,
+}: {
+  article: ArticleCardData;
+  /** The first cards on the list page are the LCP image: load them eagerly. */
+  priority?: boolean;
+}) {
   return (
     <article
       data-grid-reveal=""
@@ -37,6 +44,8 @@ export function ArticleCard({ article }: { article: ArticleCardData }) {
           src={article.image}
           alt={article.imageAlt}
           fill
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           sizes="(min-width: 1440px) 683px, (min-width: 1024px) calc(50vw - 37px), calc(100vw - 50px)"
           className="object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
         />
@@ -52,7 +61,7 @@ export function ArticleCard({ article }: { article: ArticleCardData }) {
         <h3 className="type-h4 text-text-primary">
           <Link
             href={articleHref(article.slug)}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-border-default"
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-border-default"
           >
             {article.title}
           </Link>
@@ -76,8 +85,11 @@ export function ArticleCard({ article }: { article: ArticleCardData }) {
 export function ArticleCardRows({
   articles,
   startIndex = 1,
+  priorityFirstRow = false,
 }: {
   articles: readonly ArticleCardData[];
+  /** Load the first row eagerly (when the list is near the top of the page). */
+  priorityFirstRow?: boolean;
   /** Draw order of the first line. */
   startIndex?: number;
 }) {
@@ -88,10 +100,14 @@ export function ArticleCardRows({
     <Fragment key={row[0].slug}>
       <GridRow index={startIndex + r}>
         <div className="grid lg:grid-cols-[1fr_auto_1fr]">
-          <ArticleCard article={row[0]} />
+          <ArticleCard article={row[0]} priority={priorityFirstRow && r === 0} />
           {row[1] ? <HLine index={startIndex + r} className="lg:hidden" /> : null}
           <VLine index={startIndex + r} className="hidden lg:block" />
-          {row[1] ? <ArticleCard article={row[1]} /> : <div aria-hidden="true" />}
+          {row[1] ? (
+            <ArticleCard article={row[1]} priority={priorityFirstRow && r === 0} />
+          ) : (
+            <div aria-hidden="true" />
+          )}
         </div>
       </GridRow>
       <HLine index={startIndex + r + 1} />

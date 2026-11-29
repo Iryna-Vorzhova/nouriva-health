@@ -2,7 +2,8 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import * as m from "motion/react-m";
 import { HLine, VLine } from "@/components/ui/grid-lines";
 import { cn } from "@/lib/cn";
 
@@ -106,12 +107,10 @@ export function HowItWorksSticky({ steps }: { steps: HowStep[] }) {
                   <HLine index={4} />
                   <div
                     className={cn(
-                      "flex flex-col transition-opacity duration-300",
+                      "flex flex-col transition-colors duration-300",
                       state === "active"
                         ? "min-h-0 flex-1 gap-m overflow-hidden border-l-4 border-border-default bg-bg-accent-subtle p-xl"
                         : "px-xl py-s",
-                      state === "next" && "opacity-70 hover:opacity-100",
-                      state === "default" && "opacity-40 hover:opacity-100",
                     )}
                   >
                     <div className="flex items-baseline gap-s">
@@ -119,21 +118,28 @@ export function HowItWorksSticky({ steps }: { steps: HowStep[] }) {
                         aria-hidden="true"
                         className={cn(
                           "type-label",
-                          state === "active" ? "text-text-brand" : "text-text-secondary",
+                          state === "active"
+                            ? "text-text-brand"
+                            : state === "next"
+                              ? "text-text-secondary"
+                              : "text-text-muted",
                         )}
                       >
                         /{pad(i + 1)}/
                       </span>
                       <h3
                         className={cn(
-                          "text-text-primary",
-                          state === "active" ? "type-h3" : "type-h4",
+                          // Note 2676:295 asks for 70% / 40% opacity on the next / other steps.
+                          // Opacity fails WCAG contrast, so we dim with AA colours instead.
+                          state === "active" ? "type-h3 text-text-primary" : "type-h4",
+                          state === "next" && "text-text-tertiary",
+                          state === "default" && "text-text-muted hover:text-text-primary",
                         )}
                       >
                         <button
                           type="button"
                           onClick={() => goTo(i)}
-                          className="cursor-pointer text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-border-default"
+                          className="cursor-pointer text-left after:absolute after:inset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-border-default"
                         >
                           {step.title}
                         </button>
@@ -170,7 +176,7 @@ export function HowItWorksSticky({ steps }: { steps: HowStep[] }) {
           {steps.map((step, i) => {
             const shown = i <= active;
             return (
-              <motion.div
+              <m.div
                 key={step.title}
                 initial={false}
                 animate={reduce ? { opacity: shown ? 1 : 0 } : { x: shown ? "0%" : "100%" }}
@@ -184,7 +190,7 @@ export function HowItWorksSticky({ steps }: { steps: HowStep[] }) {
                   sizes="(min-width: 1024px) 66vw, 100vw"
                   className="object-cover"
                 />
-              </motion.div>
+              </m.div>
             );
           })}
           <p
@@ -212,14 +218,14 @@ export function HowItWorksSlideIn({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={ref} className="overflow-hidden">
-      <motion.div
+      <m.div
         initial={false}
         animate={{ x: hidden ? "100%" : "0%" }}
         transition={hidden ? { duration: 0 } : { duration: DURATION, ease: EASE }}
         className="will-change-transform"
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

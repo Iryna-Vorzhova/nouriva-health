@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import {
-  motion,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from "motion/react";
+import * as m from "motion/react-m";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/site";
 import quoteBg from "../../../../public/images/home/quote-liana-bg.webp";
@@ -142,9 +142,9 @@ const fillClass = "pointer-events-none absolute inset-0 text-text-accent select-
 function WordFill({ children, progress, range }: { children: string } & WordMotion) {
   const opacity = useTransform(progress, range, [0, 1]);
   return (
-    <motion.span aria-hidden="true" className={fillClass} style={{ opacity }}>
+    <m.span aria-hidden="true" className={fillClass} style={{ opacity }}>
       {children}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -183,9 +183,9 @@ function QuoteContent({
           <p>{children}</p>
         </blockquote>
         {animated ? (
-          <motion.figcaption {...fade} className="type-eyebrow text-text-inverse normal-case">
+          <m.figcaption {...fade} className="type-eyebrow text-text-inverse normal-case">
             — Liana, dietetyczka kliniczna i psychodietetyczka
-          </motion.figcaption>
+          </m.figcaption>
         ) : (
           <figcaption className="type-eyebrow text-text-inverse normal-case">
             — Liana, dietetyczka kliniczna i psychodietetyczka
@@ -194,11 +194,11 @@ function QuoteContent({
       </figure>
       {animated ? (
         // Keyboard users: focus on the hidden button shows it at once.
-        <motion.div {...fade} onFocusCapture={onReveal}>
+        <m.div {...fade} onFocusCapture={onReveal}>
           <Button href={routes.about} variant="secondary" size="md">
             Przeczytaj moją historię
           </Button>
-        </motion.div>
+        </m.div>
       ) : (
         <Button href={routes.about} variant="secondary" size="md">
           Przeczytaj moją historię

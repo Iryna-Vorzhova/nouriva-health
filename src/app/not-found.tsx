@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { NotFoundContent } from "@/components/sections/not-found/not-found-content";
 
 export const metadata: Metadata = {
-  title: "Nie znaleziono strony — Nouriva Health",
+  title: "Nie znaleziono strony",
   description: "Tej strony tu nie ma. Mogła zostać przeniesiona albo link był nieaktualny.",
   robots: { index: false },
 };

@@ -15,7 +15,7 @@ import { Tag } from "@/components/ui/tag";
 import { TextLink } from "@/components/ui/text-link";
 
 export const metadata: Metadata = {
-  title: "UI kit (dev)",
+  title: { absolute: "UI kit (dev)" },
   robots: { index: false, follow: false },
 };
 

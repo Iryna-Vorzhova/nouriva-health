@@ -2,13 +2,8 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 import { Button } from "@/components/ui/button";
 import { GridRow, GridSection, HLine, PaddingRow } from "@/components/ui/grid-lines";
 import { TextLink } from "@/components/ui/text-link";
@@ -136,12 +131,12 @@ export function HomeCta({
                 className="object-cover object-[50%_30%]"
               />
             </div>
-            <motion.div
+            <m.div
               aria-hidden="true"
               className="absolute inset-0 bg-bg-inverse/20"
               style={animate ? { opacity: reveal } : undefined}
             />
-            <motion.div
+            <m.div
               aria-hidden="true"
               className="absolute top-1/2 left-1/2 h-[300%] w-[300%] bg-bg-inverse will-change-transform"
               style={
@@ -152,7 +147,7 @@ export function HomeCta({
             />
 
             {/* Button in the stage: desktop always, mobile when animated. In the DOM from the start. */}
-            <motion.div
+            <m.div
               className={cn(
                 "absolute left-1/2 -translate-x-1/2",
                 animate
@@ -166,7 +161,7 @@ export function HomeCta({
               <Button href={routes.booking} variant="accent" size="xl" className="w-full lg:w-auto">
                 Umów konsultację
               </Button>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </GridRow>

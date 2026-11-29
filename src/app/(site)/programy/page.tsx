@@ -10,12 +10,28 @@ import { PageHero } from "@/components/sections/shared/page-hero";
 import type { AccordionItem } from "@/components/ui/accordion";
 import { contact } from "@/lib/site";
 import heroImage from "../../../../public/videos/programy-hero-poster.webp";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, programsJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Programy i cennik — Nouriva Health",
+export const metadata: Metadata = pageMetadata({
+  title: "Programy i cennik",
   description:
     "Trzy sposoby, by zacząć pracę nad relacją z jedzeniem: pierwsza konsultacja (270 zł), Start — 4 sesje (760 zł) i Program 8-tygodniowy (1 390 zł). Wszystko online.",
-};
+  path: "/programy",
+});
+
+// Structured data: the programs with the prices shown on this page.
+const programsLd = programsJsonLd(
+  pricingPrograms.map((program) => ({
+    name: program.name,
+    price: program.price,
+    // Skip the price note when the duration says the same („jednorazowo”).
+    description: program.duration.includes(program.priceNote)
+      ? program.duration
+      : `${program.duration} · ${program.priceNote}`,
+    url: program.href,
+  })),
+);
 
 /** Id of the programs section (target of the hero button). */
 const PROGRAMS_ID = "programy";
@@ -51,6 +67,7 @@ const programsFaq: AccordionItem[] = [
 export default function ProgramsPage() {
   return (
     <>
+      <JsonLd data={programsLd} />
       <PageHero
         video="/videos/programy-hero"
         eyebrow="Programy i cennik"

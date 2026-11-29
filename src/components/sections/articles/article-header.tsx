@@ -65,7 +65,8 @@ export function ArticleHeader({ meta }: { meta: ArticleMeta }) {
             alt={meta.imageAlt}
             width={1390}
             height={640}
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1440px) 1390px, calc(100vw - 50px)"
             className="aspect-[340/260] w-full object-cover lg:aspect-[1390/640]"
           />

@@ -9,17 +9,21 @@ import { HomeQuiz } from "@/components/sections/home/quiz-ticker";
 import { PageHero } from "@/components/sections/shared/page-hero";
 import { routes } from "@/lib/site";
 import heroPhoto from "../../../../public/images/home/hero-consultation.webp";
+import { JsonLd } from "@/components/seo/json-ld";
+import { founderJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "O mnie — Nouriva Health",
+export const metadata: Metadata = pageMetadata({
+  title: "O mnie",
   description:
     "Cześć, jestem Liana — dietetyczka kliniczna i psychodietetyczka. Pomagam wyrwać się z błędnego koła diet i zbudować spokojną relację z jedzeniem, bo sama przeszłam tę drogę.",
-};
+  path: "/o-mnie",
+});
 
 /** O mnie: sections in the order of the Figma frame "O mnie — Desktop" (2747:11726). */
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={founderJsonLd()} />
       <PageHero
         eyebrow="O mnie"
         title="Cześć, jestem Liana"

@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { HLine, VLine } from "@/components/ui/grid-lines";
 import { Input } from "@/components/ui/input";
 import { submitForm } from "@/lib/forms/client";
-import { honeypotField, newsletterSchema, validateForm } from "@/lib/forms/schemas";
+import { honeypotField } from "@/lib/forms/constants";
 import { routes } from "@/lib/site";
 
 type BarField = "email" | "consent";
@@ -67,6 +67,10 @@ export function EmailGuideBar() {
     event.preventDefault();
     if (submitting) return;
 
+    // Read the honeypot before any await (the event target is reset after it).
+    const honeypot = new FormData(event.currentTarget).get(honeypotField);
+    // Zod is loaded only when someone sends the form: the bar is on every page.
+    const { newsletterSchema, validateForm } = await import("@/lib/forms/schemas");
     const input = { email, consent, source: "mail-bar" };
     const checked = validateForm(newsletterSchema, input);
     if (!checked.success) {
@@ -78,7 +82,6 @@ export function EmailGuideBar() {
     setNotice({ text: "Wysyłanie…", visible: false });
     setSubmitting(true);
 
-    const honeypot = new FormData(event.currentTarget).get(honeypotField);
     const result = await submitForm("/api/newsletter", {
       ...checked.data,
       [honeypotField]: typeof honeypot === "string" ? honeypot : "",

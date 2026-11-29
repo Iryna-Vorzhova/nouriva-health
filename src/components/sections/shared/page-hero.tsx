@@ -65,7 +65,8 @@ export function PageHero({
               <Image
                 src={image}
                 alt={imageAlt}
-                priority={priority}
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : "auto"}
                 sizes={heroSizes}
                 className="aspect-[340/268] w-full rounded-xs object-cover lg:aspect-[1056/790]"
               />

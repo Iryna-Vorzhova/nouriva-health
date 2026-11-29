@@ -23,7 +23,7 @@
   --color-text-inverse: #fefcfb;
   --color-text-on-accent: #091e14;
   --color-text-disabled: #bbbaba;
-  --color-text-negative: #ef4444;
+  --color-text-negative: #c62828; /* Figma #ef4444 is 3.8:1 on white; this is 5.6:1 (AA) */
   --color-text-negative-on-dark: #ffa198; /* errors on dark sections: 6.1:1 on bg-footer */
   --color-text-muted: #69706d; /* Neutral/300: unavailable days, helper icons */
 
@@ -150,8 +150,9 @@
     --space-gap-4xl: 48px;
     --space-gap-5xl: 80px;
 
-    --font-display-size: 176px;
-    --font-display-lh: 185px;
+    /* 176px at 1440 (Figma); scales down on narrower desktops so one line fits. */
+    --font-display-size: min(176px, 12.2vw);
+    --font-display-lh: min(185px, 12.85vw);
     --font-display-ls: -2px;
     --font-h1-size: 80px;
     --font-h1-lh: 88px;
@@ -371,6 +372,13 @@
   line-height: 16px;
 }
 
+/* Same focus ring for wrappers of inputs (has-[input:focus-visible]:focus-ring). */
+@utility focus-ring {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-text-primary);
+}
+
 /* ---------- Base ---------- */
 
 @layer base {
@@ -394,9 +402,11 @@
   .gridline-v {
     display: block;
   }
-  :focus-visible {
-    outline: 2px solid var(--color-border-default);
+  /* Two-colour focus ring: visible on light AND dark sections (WCAG 2.4.7 / 2.4.11). */
+  :focus-visible:not(input, textarea, select) {
+    outline: 2px solid var(--color-border-accent);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-text-primary);
   }
 }
 

@@ -65,7 +65,7 @@ export function ArticlesListView({
       </p>
 
       {shown.length > 0 ? (
-        <ArticleCardRows articles={shown} startIndex={3} />
+        <ArticleCardRows articles={shown} startIndex={3} priorityFirstRow />
       ) : (
         <>
           <GridRow index={4}>

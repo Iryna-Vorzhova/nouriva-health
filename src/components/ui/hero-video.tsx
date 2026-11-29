@@ -22,7 +22,9 @@ type HeroVideoProps = {
 /**
  * "Video Hero" from Figma: muted looping video in black and white
  * (Figma uses a B&W "Saturation" overlay). The poster image loads with
- * priority and stays under the video until the video can play.
+ * high priority (LCP) and stays under the video until the video can play.
+ * The video files load only after the page has loaded (idle time), so they
+ * do not compete with the LCP image and fonts.
  * - prefers-reduced-motion: the video does not start on its own.
  * - The loop is longer than 5 s, so there is a pause / play button (WCAG 2.2.2).
  */
@@ -30,27 +32,53 @@ export function HeroVideo({ src, poster, alt, sizes, className }: HeroVideoProps
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
+  const [load, setLoad] = useState(false);
 
+  // Load the video sources after the page load, in idle time.
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(() => setLoad(true));
+      else setTimeout(() => setLoad(true), 200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
+  // Start playing once the sources are in the DOM.
+  useEffect(() => {
+    if (!load) return;
     const video = videoRef.current;
     if (!video) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    video.load();
     video.play().catch(() => {
       // Autoplay blocked (e.g. data saver): keep the poster, the user can press play.
     });
-  }, []);
+  }, [load]);
 
   function toggle() {
     const video = videoRef.current;
     if (!video) return;
+    if (!load) {
+      setLoad(true);
+      return;
+    }
     if (video.paused) void video.play();
     else video.pause();
   }
 
   return (
     <div className={cn("relative overflow-hidden rounded-xs", className)}>
-      <Image src={poster} alt={alt} priority sizes={sizes} fill className="object-cover" />
+      <Image
+        src={poster}
+        alt={alt}
+        loading="eager"
+        fetchPriority="high"
+        sizes={sizes}
+        fill
+        className="object-cover"
+      />
       <video
         ref={videoRef}
         muted
@@ -69,8 +97,8 @@ export function HeroVideo({ src, poster, alt, sizes, className }: HeroVideoProps
           ready ? "opacity-100" : "opacity-0",
         )}
       >
-        <source src={`${src}.webm`} type="video/webm" />
-        <source src={`${src}.mp4`} type="video/mp4" />
+        {load && <source src={`${src}.webm`} type="video/webm" />}
+        {load && <source src={`${src}.mp4`} type="video/mp4" />}
       </video>
       <button
         type="button"

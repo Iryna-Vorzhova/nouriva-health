@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -195,7 +196,7 @@ export function QuizFlow() {
     <div className="min-h-svh bg-bg-page lg:grid lg:grid-cols-[600fr_auto_839fr]">
       {/* Left visual panel (desktop only). Decoration. */}
       <div className="hidden overflow-hidden bg-bg-brand lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center lg:justify-center lg:self-start">
-        <motion.div key={visualKey} {...fadeIn} transition={{ duration: 0.4 }}>
+        <m.div key={visualKey} {...fadeIn} transition={{ duration: 0.4 }}>
           {step.kind === "email" ? (
             <QuizMailPreview />
           ) : (
@@ -204,7 +205,7 @@ export function QuizFlow() {
               showName={step.kind === "result"}
             />
           )}
-        </motion.div>
+        </m.div>
       </div>
       <VLine className="hidden lg:block" />
 
@@ -254,7 +255,7 @@ export function QuizFlow() {
             </div>
           )}
 
-          <motion.div key={currentKey} {...fadeIn}>
+          <m.div key={currentKey} {...fadeIn}>
             {step.kind === "question" && question && (
               <QuestionScreen
                 index={step.index}
@@ -281,7 +282,7 @@ export function QuizFlow() {
                 headingId={headingId}
               />
             )}
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

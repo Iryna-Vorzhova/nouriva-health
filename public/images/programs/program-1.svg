@@ -1,6 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44.6778" height="22.3408" viewBox="0 0 44.6778 22.3408" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group 580681106">
-<path id="Intersect" d="M0 0C12.3355 0.0033514 22.3331 10.0037 22.334 22.3398C9.99849 22.336 0.000222627 12.3363 0 0Z" fill="#185136"/>
-<path id="Intersect_2" d="M44.6778 0C44.6776 12.3387 34.6758 22.3408 22.337 22.3408V22.3398C22.3379 10.0018 32.3387 0.000225426 44.6769 0H44.6778Z" fill="#185136"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="44.678" height="22.341" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 44.678 22.341"><path fill="#185136" d="M0 0c12.336.003 22.333 10.004 22.334 22.34C9.998 22.336 0 12.336 0 0m44.678 0c0 12.339-10.002 22.34-22.341 22.34C22.337 10.002 32.339 0 44.677 0"/></svg>

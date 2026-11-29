@@ -63,7 +63,7 @@ export function Textarea({
         aria-describedby={describedBy}
         className={cn(
           "min-h-[120px] w-full resize-y rounded-xs border px-xs py-xs type-body transition-colors outline-none",
-          "focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-border-accent",
+          "focus-visible:focus-ring",
           "placeholder:text-text-disabled",
           disabled
             ? "cursor-not-allowed border-border-disabled bg-bg-disabled text-text-disabled"

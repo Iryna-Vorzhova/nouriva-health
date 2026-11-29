@@ -1,3 +1,4 @@
+import { honeypotField } from "./constants";
 /**
  * Zod schemas for the site forms. The same schemas run in the browser (before sending)
  * and in the API routes (`/api/newsletter`, `/api/booking`). Error messages are in Polish.
@@ -104,7 +105,7 @@ export type BookingInput = z.input<typeof bookingSchema>;
  * Name of the hidden anti-spam field. People never fill it; bots often do.
  * The API routes reject a request where it is not empty. It is not part of the schemas.
  */
-export const honeypotField = "website";
+export { honeypotField };
 
 /** Field name → first error message for that field. Errors without a field use "_form". */
 export type FieldErrors = Record<string, string>;

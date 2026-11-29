@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Confirmation } from "@/components/sections/thanks/confirmation";
 import { routes } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Twój wynik jest w drodze — Nouriva Health",
+export const metadata: Metadata = pageMetadata({
+  title: "Twój wynik jest w drodze",
   description:
     "Wynik quizu i pierwszy mail 7-dniowego przewodnika są już w drodze do twojej skrzynki.",
-  robots: { index: false },
-};
+  path: "/quiz/dziekujemy",
+  noindex: true,
+});
 
 /**
  * „Podziękowanie — wynik quizu” (Figma 2770:34614, mobile 2770:34855).

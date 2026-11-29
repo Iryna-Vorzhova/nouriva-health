@@ -55,7 +55,7 @@ export function Input({
         className={cn(
           "relative flex items-center gap-2xs rounded-xs border px-xs transition-colors",
           fieldSize === "lg" ? "h-12 lg:h-[50px]" : "h-[46px]",
-          "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-border-accent",
+          "has-[input:focus-visible]:focus-ring",
           disabled
             ? "border-border-disabled bg-bg-disabled text-border-disabled"
             : error

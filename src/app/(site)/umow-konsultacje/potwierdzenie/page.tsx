@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { BookingConfirmation } from "@/components/sections/booking/confirmation";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Potwierdzenie rezerwacji — Nouriva Health",
+export const metadata: Metadata = pageMetadata({
+  title: "Potwierdzenie rezerwacji",
   description:
     "Twoja sesja jest zarezerwowana. Potwierdzenie z linkiem do spotkania wysłałam na twój e-mail.",
+  path: "/umow-konsultacje/potwierdzenie",
   // A thank-you page: not for search results.
-  robots: { index: false },
-};
+  noindex: true,
+});
 
 /**
  * „Potwierdzenie rezerwacji” — Figma desktop 2768:34728, mobile 2768:35132.

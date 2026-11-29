@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Confirmation } from "@/components/sections/thanks/confirmation";
 import { contact, routes } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dziękuję za zapis — Nouriva Health",
+export const metadata: Metadata = pageMetadata({
+  title: "Dziękuję za zapis",
   description:
     "Pierwszy mail przewodnika jest już w drodze. Przez 7 dni dostaniesz jeden krótki mail dziennie.",
-  robots: { index: false },
-};
+  path: "/przewodnik/dziekujemy",
+  noindex: true,
+});
 
 /** „Podziękowanie — przewodnik mailowy” (Figma 2769:34353, mobile 2769:34594). */
 export default function GuideThanksPage() {

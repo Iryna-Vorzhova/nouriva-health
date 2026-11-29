@@ -11,7 +11,8 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   // Figma "Book consultation button" — Primary
-  primary: "bg-bg-brand text-text-inverse hover:text-text-brand active:text-text-brand",
+  primary:
+    "bg-bg-brand text-text-inverse hover:text-text-brand focus-visible:text-text-brand active:text-text-brand",
   // Lime button: the only full lime CTA is „Umów konsultację”.
   accent: "bg-button-accent text-text-on-accent",
   // Secondary: outline

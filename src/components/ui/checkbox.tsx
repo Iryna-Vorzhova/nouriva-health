@@ -45,7 +45,7 @@ export function Checkbox({
         <span
           className={cn(
             "relative -mt-[7px] -ml-2xs inline-flex size-[34px] shrink-0 items-center justify-center rounded-xs transition-colors",
-            "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-border-accent",
+            "has-[input:focus-visible]:focus-ring",
             !disabled &&
               (light
                 ? "group-hover/check:bg-bg-white/10"

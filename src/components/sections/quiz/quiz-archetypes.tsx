@@ -30,14 +30,19 @@ function ArchetypeCard({ persona, description }: { persona: PersonaId; descripti
           width={233}
           height={260}
           loading="lazy"
-          className="h-[182px] w-auto max-w-none lg:h-[260px]"
+          className="h-[182px] w-auto max-w-none lg:h-auto lg:max-h-[260px] lg:w-full lg:max-w-[233px] lg:self-end lg:object-contain"
         />
       </div>
       <div className="flex flex-col gap-2xs px-xs pt-xs pb-xl text-text-primary">
         <h3 className="type-h4">{name}</h3>
         <p className="type-body">{description}</p>
         {cta && (
-          <Button href={quizStartHref} variant="primary" size="lg" className="w-full">
+          <Button
+            href={quizStartHref}
+            variant="primary"
+            size="lg"
+            className="h-auto min-h-12 w-full py-xs text-center whitespace-normal!"
+          >
             Sprawdź swój wynik
           </Button>
         )}
@@ -70,7 +75,7 @@ export function QuizArchetypes() {
 
       {/* Mobile: one card per row. Desktop: 5 equal columns with lines between. */}
       <GridRow index={3}>
-        <ul className="flex flex-col lg:grid lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr]">
+        <ul className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
           {quizArchetypes.map((item, i) => (
             <Fragment key={item.persona}>
               {i > 0 && (
