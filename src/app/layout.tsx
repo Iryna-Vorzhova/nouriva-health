@@ -1,26 +1,36 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { GridAnimator } from "@/components/motion/grid-animator";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { authorName, defaultOpenGraph, siteDescription, siteName, siteUrl } from "@/lib/seo";
 import { routes } from "@/lib/site";
 import "./globals.css";
 
-const bigShoulders = Big_Shoulders({
+/*
+ * Self-hosted fonts (Google Fonts, OFL), subset to the characters the site uses:
+ * ASCII, Polish letters and typographic punctuation („ ” – — … · → ‹ › ≥).
+ * - Big Shoulders: optical size fixed at 72 ("Big Shoulders Display" from Figma),
+ *   variable weight 500–900.
+ * - Inter: variable weight 400–600.
+ * 2 files / ~73 KB instead of 4 files / ~234 KB. If new text uses other characters,
+ * the browser shows them in the fallback font: re-download the subset (see README).
+ */
+const bigShoulders = localFont({
+  src: "./fonts/big-shoulders-display.woff2",
   variable: "--font-big-shoulders",
-  subsets: ["latin", "latin-ext"],
-  weight: "variable",
-  axes: ["opsz"],
+  weight: "500 900",
   display: "swap",
-  // next/font has no metrics for this font, so we set the fallback by hand.
+  // No metrics for this font, so the fallback is set by hand.
   adjustFontFallback: false,
   fallback: ["Arial Narrow", "sans-serif"],
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter.woff2",
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
+  weight: "400 600",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {

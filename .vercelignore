@@ -1,0 +1,5 @@
+# Local-only folders (screenshots, QA builds). Not needed for the deployment.
+.verification
+.next-prod
+.env*
+!.env.example
