@@ -36,9 +36,9 @@ const programsLd = programsJsonLd(
 /** Id of the programs section (target of the hero button). */
 const PROGRAMS_ID = "programy";
 
-// Questions and answers: copied from Figma (2736:8758).
-// TODO: Figma has the placeholder „[Odpowiedź do uzupełnienia]” for answers 3, 4 and 5.
-// Ask the client for these answers.
+// Questions and answers 1, 2, 6, 7: copied from Figma (2736:8758).
+// Answers 3, 4 and 5 were „[Odpowiedź do uzupełnienia]” in Figma; written for the portfolio
+// project, consistent with the rest of the site (24 h rule from the booking page).
 const programsFaq: AccordionItem[] = [
   {
     question: "Co jest w cenie?",
@@ -49,9 +49,25 @@ const programsFaq: AccordionItem[] = [
     answer:
       "Pierwsza sesja trwa do 90 minut, kolejne 50 minut. Spotykamy się co tydzień, online — przez Zoom lub Google Meet.",
   },
-  { question: "Czy mogę zmienić pakiet w trakcie?", answer: "" },
-  { question: "Jak przełożyć lub odwołać sesję?", answer: "" },
-  { question: "Co, jeśli nie poczuję, że to dla mnie?", answer: "" },
+  {
+    question: "Czy mogę zmienić pakiet w trakcie?",
+    answer: [
+      "Tak. Jeśli zaczęłaś od pierwszej konsultacji i chcesz kontynuować, jej koszt odliczę od ceny pakietu Start albo Programu 8-tygodniowego.",
+      "Możesz też w trakcie przejść ze Startu na Program 8-tygodniowy — zapłacisz tylko różnicę. Napisz do mnie, a ustalimy szczegóły.",
+    ],
+  },
+  {
+    question: "Jak przełożyć lub odwołać sesję?",
+    answer:
+      "Napisz do mnie mailem albo skorzystaj z linku w potwierdzeniu rezerwacji. Sesję możesz bezpłatnie przełożyć lub odwołać, jeśli dasz znać najpóźniej 24 godziny wcześniej. Przy późniejszym odwołaniu sesja przepada — chyba że wydarzyło się coś nagłego, wtedy zawsze porozmawiamy.",
+  },
+  {
+    question: "Co, jeśli nie poczuję, że to dla mnie?",
+    answer: [
+      "To w porządku — dobra współpraca wymaga zaufania. Właśnie dlatego możesz zacząć od jednej konsultacji, bez zobowiązań.",
+      "Jeśli po kilku sesjach pakietu uznasz, że to nie jest twoja droga, możesz zakończyć współpracę. Zwrócę koszt sesji, które się jeszcze nie odbyły. Jeśli zobaczę, że lepiej pomoże ci inny specjalista, powiem ci o tym otwarcie.",
+    ],
+  },
   {
     question: "Jak płacę? Czy można w ratach?",
     answer: "Płacisz BLIK-iem, kartą lub przelewem. Pakiety można opłacić w 2 ratach.",
