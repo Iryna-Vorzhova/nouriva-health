@@ -8,11 +8,19 @@ import { contact, routes } from "@/lib/site";
  * invented prices.
  */
 
-/** Base URL without a trailing slash. Set NEXT_PUBLIC_SITE_URL in production. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-  /\/+$/,
-  "",
-);
+/**
+ * Base URL without a trailing slash.
+ * 1. NEXT_PUBLIC_SITE_URL — set it when the site has its own domain.
+ * 2. VERCEL_PROJECT_PRODUCTION_URL — set by Vercel on every deployment (the production
+ *    *.vercel.app or custom domain). Canonical URLs on previews then point to production.
+ * 3. http://localhost:3000 — local development.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+).replace(/\/+$/, "");
 
 export const siteName = "Nouriva Health";
 
